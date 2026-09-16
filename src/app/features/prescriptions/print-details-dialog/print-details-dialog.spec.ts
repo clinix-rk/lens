@@ -24,46 +24,29 @@ describe('PrintDetailsDialog', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should close with none when proceeding without details', () => {
-    component.onProceedWithoutDetails();
-    expect(dialogRef.close).toHaveBeenCalledWith({ referralType: 'none' });
-  });
-
-  it('should require treatment detail before generate', () => {
-    component.onGenerate();
-    expect(dialogRef.close).not.toHaveBeenCalled();
-    expect(component.form.controls.treatmentDetail.touched).toBe(true);
-  });
-
-  it('should close with standard referral when generate succeeds', () => {
+  it('should close with form values on generate', () => {
     component.form.setValue({
       doctorName: 'Dr. Smith',
       treatmentDetail: 'Root canal',
-      extendedVersion: false,
+      medicalCondition: 'Blood Thinner',
     });
 
     component.onGenerate();
 
     expect(dialogRef.close).toHaveBeenCalledWith({
-      referralType: 'standard',
       doctorName: 'Dr. Smith',
       treatmentDetail: 'Root canal',
+      medicalCondition: 'Blood Thinner',
     });
   });
 
-  it('should close with extended referral when checkbox is checked', () => {
-    component.form.setValue({
-      doctorName: 'Dr. Smith',
-      treatmentDetail: 'Root canal',
-      extendedVersion: true,
-    });
-
+  it('should close with empty values when generate is clicked on blank form', () => {
     component.onGenerate();
 
     expect(dialogRef.close).toHaveBeenCalledWith({
-      referralType: 'extended',
-      doctorName: 'Dr. Smith',
-      treatmentDetail: 'Root canal',
+      doctorName: '',
+      treatmentDetail: '',
+      medicalCondition: '',
     });
   });
 });

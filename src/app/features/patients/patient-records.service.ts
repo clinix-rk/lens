@@ -222,21 +222,24 @@ export class PatientRecordsService {
   }
 
   private mapPrescriptionResponse(res: PrescriptionResponse): Prescription {
-    const medicines = (res.medicines || []).map(m => {
-      const med = this.medicineLibrary.getAll().find(entry => entry.id === m.medicineId);
-      const dos = m.dosageId ? this.dosageCache.find(d => d.id === m.dosageId) : undefined;
-      const inst = m.instructionId ? this.instructionCache.find(i => i.id === m.instructionId) : undefined;
-      return {
-        id: m.id,
-        medicineId: m.medicineId,
-        dosageId: m.dosageId,
-        instructionId: m.instructionId,
-        name: med ? med.name : 'Unknown Medicine',
-        dosage: dos ? dos.dosage : '',
-        instructions: inst ? inst.instruction : (med ? (med.defaultInstructions || '') : ''),
-        quantity: m.quantity || 1
-      };
-    });
+    const medicines = (res.medicines || [])
+      .map(m => {
+        const med = this.medicineLibrary.getAll().find(entry => entry.id === m.medicineId);
+        const dos = m.dosageId ? this.dosageCache.find(d => d.id === m.dosageId) : undefined;
+        const inst = m.instructionId ? this.instructionCache.find(i => i.id === m.instructionId) : undefined;
+        return {
+          id: m.id,
+          medicineId: m.medicineId,
+          dosageId: m.dosageId,
+          instructionId: m.instructionId,
+          serialNo: m.serialNo,
+          name: med ? med.name : 'Unknown Medicine',
+          dosage: dos ? dos.dosage : '',
+          instructions: inst ? inst.instruction : (med ? (med.defaultInstructions || '') : ''),
+          quantity: m.quantity || 1
+        };
+      })
+      .sort((a, b) => (a.serialNo ?? 0) - (b.serialNo ?? 0));
 
     return {
       id: res.id || 0,
@@ -546,6 +549,7 @@ export class PatientRecordsService {
           medicineId: medId,
           ...(dosId != null ? { dosageId: dosId } : {}),
           ...(instId != null ? { instructionId: instId } : {}),
+          serialNo: m.serialNo,
           quantity: m.quantity
         }))
       );
@@ -584,6 +588,7 @@ export class PatientRecordsService {
           medicineId: medId,
           ...(dosId != null ? { dosageId: dosId } : {}),
           ...(instId != null ? { instructionId: instId } : {}),
+          serialNo: m.serialNo,
           quantity: m.quantity
         }))
       );

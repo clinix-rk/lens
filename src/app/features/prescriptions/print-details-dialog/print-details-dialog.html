@@ -10,22 +10,17 @@
 
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Treatment detail</mat-label>
-        <input matInput formControlName="treatmentDetail" placeholder="Required for Generate" />
-        @if (form.controls.treatmentDetail.touched && form.controls.treatmentDetail.hasError('required')) {
-          <mat-error>Treatment detail is required</mat-error>
-        }
+        <input matInput formControlName="treatmentDetail" placeholder="Optional" />
       </mat-form-field>
 
-      <mat-checkbox formControlName="extendedVersion" class="extended-checkbox">
-        With Blood Thinner
-      </mat-checkbox>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Medical condition</mat-label>
+        <input matInput formControlName="medicalCondition" placeholder="Optional" />
+      </mat-form-field>
     </div>
   </mat-dialog-content>
 
   <mat-dialog-actions class="dialog-actions">
-    <button mat-button type="button" (click)="onProceedWithoutDetails()" class="btn-secondary">
-      No, proceed without details
-    </button>
     <button mat-raised-button color="primary" type="submit" class="btn-submit">
       Generate
     </button>

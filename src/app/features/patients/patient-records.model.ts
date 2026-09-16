@@ -38,6 +38,7 @@ export interface Medicine {
   medicineId?: number;
   dosageId?: number;
   instructionId?: number;
+  serialNo?: number;
   name: string;
   dosage?: string;
   instructions: string;
@@ -154,6 +155,7 @@ export interface CreatePrescriptionRequest {
     medicineId?: number;
     dosageId?: number;
     instructionId?: number;
+    serialNo: number;
     name?: string;
     dosage?: string;
     instructions?: string;

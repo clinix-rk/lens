@@ -10,14 +10,14 @@ export interface PrescriptionMedicineRequest {
   medicineId: number;
   dosageId?: number;
   instructionId?: number;
+  serialNo: number;
   quantity: number;
 }
 
-export type PrescriptionPdfReferralType = 'none' | 'standard' | 'extended';
-
 export interface PrescriptionPdfDetailsRequest {
-  doctorName: string;
-  treatmentDetail: string;
+  doctorName?: string;
+  treatmentDetail?: string;
+  medicalCondition?: string;
 }
 
 export interface UpdatePrescriptionRequest {
@@ -56,6 +56,7 @@ export interface PrescriptionMedicineResponse {
   medicineId?: number;
   dosageId?: number;
   instructionId?: number;
+  serialNo?: number;
   quantity?: number;
   createdAt?: string;
   updatedAt?: string;

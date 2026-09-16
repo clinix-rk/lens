@@ -19,6 +19,7 @@ import { forkJoin } from 'rxjs';
 import { take } from 'rxjs/operators';
 
 export interface MedicineRow {
+  serialNo: number;
   medicineId: number | null;
   medicineName: string;
   dosageId: number | null;
@@ -97,7 +98,7 @@ export class RecordDialogPrescription implements OnInit {
           this.prescriptionDate.set(new Date(prescription.date));
           this.prescriptionDetails.set(prescription.details || '');
           if (prescription.medicines && prescription.medicines.length > 0) {
-            prescription.medicines.forEach(m => this.addMedicineRowFromPrescription(m));
+            prescription.medicines.forEach((m, index) => this.addMedicineRowFromPrescription(m, index));
           } else {
             this.addMedicineRow();
           }
@@ -116,6 +117,7 @@ export class RecordDialogPrescription implements OnInit {
 
   addMedicineRow() {
     const newRow: MedicineRow = {
+      serialNo: this.medicines().length + 1,
       medicineId: null,
       medicineName: '',
       dosageId: null,
@@ -127,7 +129,7 @@ export class RecordDialogPrescription implements OnInit {
     this.medicines.update(m => [...m, newRow]);
   }
 
-  private addMedicineRowFromPrescription(m: Medicine) {
+  private addMedicineRowFromPrescription(m: Medicine, index: number) {
     // Resolve medicineId & medicineName
     let medId = m.medicineId ?? null;
     let medName = m.name || '';
@@ -162,6 +164,7 @@ export class RecordDialogPrescription implements OnInit {
     }
 
     const row: MedicineRow = {
+      serialNo: m.serialNo ?? index + 1,
       medicineId: medId,
       medicineName: medName,
       dosageId: dosId,
@@ -346,7 +349,9 @@ export class RecordDialogPrescription implements OnInit {
 
   removeMedicineRow(index: number) {
     if (this.medicines().length > 1) {
-      this.medicines.update(m => m.filter((_, i) => i !== index));
+      this.medicines.update(m =>
+        m.filter((_, i) => i !== index).map((row, i) => ({ ...row, serialNo: i + 1 }))
+      );
     }
   }
 
@@ -365,6 +370,7 @@ export class RecordDialogPrescription implements OnInit {
       date: formattedDate,
       details: this.prescriptionDetails(),
       medicines: this.medicines().map(m => ({
+        serialNo: m.serialNo,
         medicineId: m.medicineId!,
         ...(m.dosageId != null ? { dosageId: m.dosageId } : {}),
         ...(m.instructionId != null ? { instructionId: m.instructionId } : {}),

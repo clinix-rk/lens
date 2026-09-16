@@ -386,25 +386,17 @@ export class ApiClientService {
   getPrescriptionPdf(
     patientId: number,
     id: number,
-    options: {
-      referralType: T.PrescriptionPdfReferralType;
-      body?: T.PrescriptionPdfDetailsRequest;
-    },
+    body?: T.PrescriptionPdfDetailsRequest,
   ): Observable<Blob> {
     return this.request<Blob>(this.routes.getPrescriptionPdf, {
       pathParams: { patientId, id },
-      queryParams: { referralType: options.referralType },
-      ...(options.body !== undefined ? { body: options.body } : {}),
+      ...(body !== undefined ? { body } : {}),
       responseType: 'blob',
     });
   }
 
-  getPrescriptionPdfUrl(
-    patientId: number,
-    id: number,
-    referralType: T.PrescriptionPdfReferralType = 'none',
-  ): string {
-    return this.routes.getPrescriptionPdf.buildUrl(this.baseUrl, { patientId, id }, { referralType });
+  getPrescriptionPdfUrl(patientId: number, id: number): string {
+    return this.routes.getPrescriptionPdf.buildUrl(this.baseUrl, { patientId, id });
   }
 
   getAllMedicines(
