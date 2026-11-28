@@ -78,23 +78,23 @@ export class ApiClientService {
 
     getAllComplainCategories: new ApiRoute(
       'GET',
-      '/categories/complains',
+      '/catalog/categories/complains',
       'getAllComplainCategories',
     ),
     createComplainCategory: new ApiRoute('POST', '/categories/complains', 'createComplainCategory'),
     getSubCategoriesForId: new ApiRoute(
       'GET',
-      '/categories/complains/{id}',
+      '/catalog/categories/complains/{id}',
       'getSubCategoriesForId',
     ),
     updateComplainCategory: new ApiRoute(
       'PUT',
-      '/categories/complains/{id}',
+      '/catalog/categories/complains/{id}',
       'updateComplainCategory',
     ),
     deleteComplainCategory: new ApiRoute(
       'DELETE',
-      '/categories/complains/{id}',
+      '/catalog/categories/complains/{id}',
       'deleteComplainCategory',
     ),
 
@@ -118,22 +118,22 @@ export class ApiClientService {
 
     getAllTreatmentCategories: new ApiRoute(
       'GET',
-      '/categories/treatments',
+      '/catalog/categories/treatments',
       'getAllTreatmentCategories',
     ),
     createTreatmentCategory: new ApiRoute(
       'POST',
-      '/categories/treatments',
+      '/catalog/categories/treatments',
       'createTreatmentCategory',
     ),
     updateTreatmentCategoryById: new ApiRoute(
       'PUT',
-      '/categories/treatments/{id}',
+      '/catalog/categories/treatments/{id}',
       'updateTreatmentCategoryById',
     ),
     deleteTreatmentCategory: new ApiRoute(
       'DELETE',
-      '/categories/treatments/{id}',
+      '/catalog/categories/treatments/{id}',
       'deleteTreatmentCategory',
     ),
 
@@ -148,10 +148,20 @@ export class ApiClientService {
       '/patients/{patientId}/suggestions/{id}',
       'getSuggestionById',
     ),
-    updateSuggestionById: new ApiRoute(
-      'PUT',
-      '/patients/{patientId}/suggestions/{id}',
-      'updateSuggestionById',
+    getSuggestionFile: new ApiRoute(
+      'GET',
+      '/patients/{patientId}/suggestions/{id}/file',
+      'getSuggestionFile',
+    ),
+    replaceSuggestionFile: new ApiRoute(
+      'PATCH',
+      '/patients/{patientId}/suggestions/{id}/replace-file',
+      'replaceSuggestionFile',
+    ),
+    updateSuggestionDate: new ApiRoute(
+      'PATCH',
+      '/patients/{patientId}/suggestions/{id}/date',
+      'updateSuggestionDate',
     ),
     deleteSuggestionById: new ApiRoute(
       'DELETE',
@@ -207,17 +217,11 @@ export class ApiClientService {
     updateUserById: new ApiRoute('PUT', '/users/{id}', 'updateUserById'),
     deleteUserById: new ApiRoute('DELETE', '/users/{id}', 'deleteUserById'),
 
-    getAllFiles: new ApiRoute('GET', '/files', 'getAllFiles'),
-    createFile: new ApiRoute('POST', '/files', 'createFile'),
-    getFileById: new ApiRoute('GET', '/files/{id}', 'getFileById'),
-    updateFileById: new ApiRoute('PUT', '/files/{id}', 'updateFileById'),
-    deleteFileById: new ApiRoute('DELETE', '/files/{id}', 'deleteFileById'),
-    uploadFile: new ApiRoute('POST', '/files/upload', 'uploadFile'),
-    getFileByPatientId: new ApiRoute('GET', '/files/patient/{patientId}', 'getFileByPatientId'),
-    downloadPdf: new ApiRoute('GET', '/files/patient/{patientId}/pdf', 'downloadPdf'),
+    uploadPatientFile: new ApiRoute('POST', '/patients/{patientId}/upload', 'uploadPatientFile'),
+    downloadPatientFile: new ApiRoute('POST', '/patients/{patientId}/download', 'downloadPatientFile'),
+    deletePatientFile: new ApiRoute('DELETE', '/patients/{patientId}/delete-file', 'deletePatientFile'),
 
     getReceiptPdf: new ApiRoute('POST', '/patients/{patientId}/payments/{id}/pdf', 'getReceiptPdf'),
-    getPatientPdf: new ApiRoute('GET', '/files/patient/{patientId}/pdf', 'getPatientPdf'),
     getFinanceForm25Pdf: new ApiRoute('GET', '/finances/form', 'getFinanceForm25Pdf'),
     getFinanceForm25SummaryPdf: new ApiRoute(
       'GET',
@@ -610,10 +614,12 @@ export class ApiClientService {
 
   createSuggestion(
     patientId: number,
-    req: T.CreateSuggestionRequest,
+    file: File,
   ): Observable<T.ApiResponseSuggestionResponse> {
+    const formData = new FormData();
+    formData.append('file', file);
     return this.request<T.ApiResponseSuggestionResponse>(this.routes.createSuggestion, {
-      body: req,
+      body: formData,
       pathParams: { patientId },
     });
   }
@@ -624,14 +630,38 @@ export class ApiClientService {
     });
   }
 
-  updateSuggestionById(
+  getSuggestionFile(patientId: number, id: number): Observable<Blob> {
+    return this.request<Blob>(this.routes.getSuggestionFile, {
+      pathParams: { patientId, id },
+      responseType: 'blob',
+    });
+  }
+
+  getSuggestionFileUrl(patientId: number, id: number): string {
+    return this.routes.getSuggestionFile.buildUrl(this.baseUrl, { patientId, id });
+  }
+
+  replaceSuggestionFile(
     patientId: number,
     id: number,
-    req: T.UpdateSuggestionRequest,
+    file: File,
   ): Observable<T.ApiResponseSuggestionResponse> {
-    return this.request<T.ApiResponseSuggestionResponse>(this.routes.updateSuggestionById, {
+    const formData = new FormData();
+    formData.append('file', file);
+    return this.request<T.ApiResponseSuggestionResponse>(this.routes.replaceSuggestionFile, {
       pathParams: { patientId, id },
-      body: req,
+      body: formData,
+    });
+  }
+
+  updateSuggestionDate(
+    patientId: number,
+    id: number,
+    date: string,
+  ): Observable<T.ApiResponseSuggestionResponse> {
+    return this.request<T.ApiResponseSuggestionResponse>(this.routes.updateSuggestionDate, {
+      pathParams: { patientId, id },
+      queryParams: { date },
     });
   }
 
@@ -780,54 +810,25 @@ export class ApiClientService {
     return this.request<void>(this.routes.deleteUserById, { pathParams: { id } });
   }
 
-  getAllFiles(queryParams?: {
-    pageNo?: number;
-    pageSize?: number;
-  }): Observable<T.ApiResponseListFileResponse> {
-    return this.request<T.ApiResponseListFileResponse>(this.routes.getAllFiles, {
-      queryParams: queryParams as Record<string, string | number | boolean | undefined | null>,
-    });
-  }
-
-  createFile(req: T.CreateFileRequest): Observable<T.ApiResponseFileResponse> {
-    return this.request<T.ApiResponseFileResponse>(this.routes.createFile, { body: req });
-  }
-
-  getFileById(id: number): Observable<T.ApiResponseFileResponse> {
-    return this.request<T.ApiResponseFileResponse>(this.routes.getFileById, { pathParams: { id } });
-  }
-
-  updateFileById(id: number, req: T.UpdateFileRequest): Observable<T.ApiResponseFileResponse> {
-    return this.request<T.ApiResponseFileResponse>(this.routes.updateFileById, {
-      pathParams: { id },
-      body: req,
-    });
-  }
-
-  deleteFileById(id: number): Observable<void> {
-    return this.request<void>(this.routes.deleteFileById, { pathParams: { id } });
-  }
-
-  uploadFile(patientId: number, file: File): Observable<T.ApiResponseFileResponse> {
+  uploadPatientFile(patientId: number, file: File): Observable<T.ApiResponseFileResponse> {
     const formData = new FormData();
     formData.append('file', file);
-    return this.request<T.ApiResponseFileResponse>(this.routes.uploadFile, {
-      pathParams: {},
-      queryParams: { patientId },
+    return this.request<T.ApiResponseFileResponse>(this.routes.uploadPatientFile, {
+      pathParams: { patientId },
       body: formData,
     });
   }
 
-  getFileByPatientId(patientId: number): Observable<T.ApiResponseFileResponse> {
-    return this.request<T.ApiResponseFileResponse>(this.routes.getFileByPatientId, {
+  downloadPatientFile(patientId: number): Observable<Blob> {
+    return this.request<Blob>(this.routes.downloadPatientFile, {
       pathParams: { patientId },
+      responseType: 'blob',
     });
   }
 
-  downloadPdf(patientId: number): Observable<Blob> {
-    return this.request<Blob>(this.routes.downloadPdf, {
+  deletePatientFile(patientId: number): Observable<void> {
+    return this.request<void>(this.routes.deletePatientFile, {
       pathParams: { patientId },
-      responseType: 'blob',
     });
   }
 
@@ -836,7 +837,7 @@ export class ApiClientService {
   }
 
   getPatientPdfUrl(patientId: number): string {
-    return this.routes.getPatientPdf.buildUrl(this.baseUrl, { patientId });
+    return this.routes.downloadPatientFile.buildUrl(this.baseUrl, { patientId });
   }
 
   getFinanceForm25PdfUrl(queryParams: {

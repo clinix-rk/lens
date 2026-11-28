@@ -69,11 +69,20 @@ export class PdfService {
   /**
    * Opens a patient details PDF in the embedded viewer.
    * @param patientId Patient database ID
-   * @param fileId Patient file record ID (for delete option)
    */
-  openPatientPdf(patientId: number, fileId: number): MatDialogRef<PdfViewerDialogComponent, any> {
+  openPatientPdf(patientId: number): MatDialogRef<PdfViewerDialogComponent, any> {
     const url = this.apiClient.getPatientPdfUrl(patientId);
-    return this.openPdf(url, `patient-${patientId}.pdf`, true, fileId);
+    return this.openPdf(url, `patient-${patientId}.pdf`, true, patientId, { method: 'POST' });
+  }
+
+  /**
+   * Opens a suggestion PDF/document in the embedded viewer.
+   * @param patientId Patient database ID
+   * @param suggestionId Suggestion database ID
+   */
+  openSuggestionPdf(patientId: number, suggestionId: number): MatDialogRef<PdfViewerDialogComponent, any> {
+    const url = this.apiClient.getSuggestionFileUrl(patientId, suggestionId);
+    return this.openPdf(url, `suggestion-${suggestionId}.pdf`, false, undefined, { method: 'GET' });
   }
 
   /**
@@ -98,7 +107,7 @@ export class PdfService {
     url: string,
     filename: string,
     isPatientPdf: boolean,
-    fileId?: number,
+    patientId?: number,
     request?: { method?: 'GET' | 'POST'; body?: unknown },
   ): MatDialogRef<PdfViewerDialogComponent, any> {
     return this.dialog.open(PdfViewerDialogComponent, {
@@ -108,7 +117,7 @@ export class PdfService {
         pdfUrl: url,
         filename,
         isPatientPdf,
-        fileId,
+        patientId,
         method: request?.method,
         body: request?.body,
       },

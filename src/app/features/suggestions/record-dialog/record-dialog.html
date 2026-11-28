@@ -4,85 +4,90 @@
 
 <mat-dialog-content class="dialog-content">
   <form [formGroup]="suggestionForm" (ngSubmit)="onSubmit()" class="form-grid">
-    <mat-form-field class="full-width" appearance="outline">
-      <mat-label>Date</mat-label>
-      <input matInput [matDatepicker]="datePicker" formControlName="date" [max]="maxDate" placeholder="DD/MM/YYYY" />
-      <mat-datepicker-toggle matSuffix [for]="datePicker">
-        <mat-icon matDatepickerToggleIcon>calendar_today</mat-icon>
-      </mat-datepicker-toggle>
-      <mat-datepicker #datePicker />
-      @if (suggestionForm.get('date')?.hasError('required')) {
-        <mat-error>Date is required</mat-error>
-      }
-    </mat-form-field>
-
-    @if(SHOW_TYPE_FIELD) {
-      <div class="full-width">
-        <app-hierarchical-type-picker
-          formControlName="type"
-          label="Suggestion Type"
-          placeholder="Search or pick a suggestion type..."
-          [tree]="suggestionTypes"
-        />
-        @if (
-          suggestionForm.get('type')?.touched && suggestionForm.get('type')?.hasError('required')
-        ) {
-          <div class="picker-error-msg">Suggestion Type is required</div>
+    @if (isEditMode) {
+      <mat-form-field class="full-width" appearance="outline">
+        <mat-label>Date</mat-label>
+        <input matInput [matDatepicker]="datePicker" formControlName="date" [max]="maxDate" placeholder="DD/MM/YYYY" />
+        <mat-datepicker-toggle matSuffix [for]="datePicker">
+          <mat-icon matDatepickerToggleIcon>calendar_today</mat-icon>
+        </mat-datepicker-toggle>
+        <mat-datepicker #datePicker />
+        @if (suggestionForm.get('date')?.hasError('required')) {
+          <mat-error>Date is required</mat-error>
         }
-      </div>
+      </mat-form-field>
+    } @else {
+      <p class="helper-note">
+        <mat-icon class="info-icon">info_outline</mat-icon>
+        <span>Upload a PDF or image document. The date will be set automatically upon upload.</span>
+      </p>
     }
 
-    <mat-form-field class="full-width" appearance="outline">
-      <mat-label>Details</mat-label>
-      <textarea
-        matInput
-        formControlName="details"
-        rows="4"
-        placeholder="Enter recommendation details..."
-      ></textarea>
-      @if (suggestionForm.get('details')?.hasError('required')) {
-        <mat-error>Details are required</mat-error>
+    <div class="upload-section">
+      <label class="upload-label">
+        {{ isEditMode ? 'Replace Suggestion File (Optional)' : 'Suggestion Document (PDF / Image)' }}
+      </label>
+
+      <input
+        #fileInput
+        type="file"
+        accept="application/pdf,image/*"
+        style="display: none;"
+        (change)="onFileSelected($event)"
+      />
+
+      @if (!selectedFile) {
+        <button
+          type="button"
+          class="upload-dropzone"
+          (click)="fileInput.click()"
+        >
+          <mat-icon class="upload-icon">upload_file</mat-icon>
+          <span class="upload-primary">
+            {{ isEditMode ? 'Click to select a replacement file' : 'Click to choose a PDF or image' }}
+          </span>
+          <span class="upload-secondary">PDF, PNG, JPG up to 10 MB</span>
+        </button>
+      } @else {
+        <div class="selected-file-card">
+          <div class="file-info">
+            <mat-icon class="file-icon">description</mat-icon>
+            <div class="file-meta">
+              <span class="file-name">{{ selectedFile.name }}</span>
+              <span class="file-size">{{ (selectedFile.size / 1024).toFixed(1) }} KB</span>
+            </div>
+          </div>
+          <button
+            mat-icon-button
+            type="button"
+            (click)="clearFile(fileInput)"
+            aria-label="Remove selected file"
+            class="clear-file-btn"
+          >
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
       }
-    </mat-form-field>
-
-    <div class="flex-row">
-      <mat-form-field class="half-width" appearance="outline">
-        <mat-label>Estimated Cost</mat-label>
-        <span matTextPrefix class="currency-prefix">₹&nbsp;</span>
-        <input matInput type="number" formControlName="cost" min="0" placeholder="0" />
-        @if (suggestionForm.get('cost')?.hasError('required')) {
-          <mat-error>Cost is required</mat-error>
-        }
-        @if (suggestionForm.get('cost')?.hasError('min')) {
-          <mat-error>Cost cannot be negative</mat-error>
-        }
-      </mat-form-field>
-
-      <mat-form-field class="half-width" appearance="outline">
-        <mat-label>Status</mat-label>
-        <mat-select formControlName="status">
-          @for (s of statuses; track s) {
-            <mat-option [value]="s">{{ s }}</mat-option>
-          }
-        </mat-select>
-        @if (suggestionForm.get('status')?.hasError('required')) {
-          <mat-error>Status is required</mat-error>
-        }
-      </mat-form-field>
     </div>
+
+    @if (errorMsg) {
+      <div class="picker-error-msg">{{ errorMsg }}</div>
+    }
   </form>
 </mat-dialog-content>
 
 <mat-dialog-actions class="dialog-actions">
-  <button mat-button (click)="onCancel()" type="button" class="cancel-btn">Cancel</button>
+  <button mat-button (click)="onCancel()" type="button" class="cancel-btn" [disabled]="isSubmitting">
+    Cancel
+  </button>
   <button
     mat-flat-button
     color="primary"
-    [disabled]="suggestionForm.invalid"
+    [disabled]="!canSubmit"
     (click)="onSubmit()"
     type="submit"
     class="submit-btn"
   >
-    {{ isEditMode ? 'Save Changes' : 'Add' }}
+    {{ isSubmitting ? 'Saving...' : (isEditMode ? 'Save Changes' : 'Upload') }}
   </button>
 </mat-dialog-actions>

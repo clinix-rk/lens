@@ -1,5 +1,5 @@
 <div class="tab-inner-container">
-  <!-- Actions Row: Search Bar (full length / flex) and Add Button -->
+  <!-- Actions Row: Search Bar and Add Button -->
   <div class="actions-row">
     <div class="search-wrapper">
       <mat-form-field appearance="outline" class="search-field">
@@ -7,14 +7,14 @@
         <mat-icon matPrefix class="search-icon">search</mat-icon>
         <input matInput
                type="text"
-               placeholder="Search by suggestion type, details, or status..."
+               placeholder="Filter by date (YYYY-MM-DD)..."
                [ngModel]="searchQuery()"
                (ngModelChange)="onSearchChange($event)">
       </mat-form-field>
     </div>
 
     <button mat-raised-button color="primary" class="add-btn hover-lift" (click)="onAdd()">
-      <mat-icon>add</mat-icon>
+      <mat-icon>upload_file</mat-icon>
       Add
     </button>
   </div>
@@ -23,9 +23,7 @@
   <div class="table-container">
     <div class="table-header">
       <div class="col-date">Date</div>
-      <div class="col-details">Details</div>
-      <div class="col-cost">Cost</div>
-      <div class="col-status">Status</div>
+      <div class="col-document">Suggestion</div>
       <div class="col-actions">Actions</div>
     </div>
 
@@ -35,43 +33,31 @@
           <span class="body-medium text-secondary">Retrieving records...</span>
         </div>
       } @else {
-        @for (suggestion of items(); track suggestion.id) {
+        @for (suggestion of filteredItems; track suggestion.id) {
           <div class="table-row">
             <div class="col-date">
               <span class="date-text">{{ suggestion.date | date:'mediumDate' }}</span>
             </div>
-            <div class="col-details">
-              <span class="details-text">{{ suggestion.details }}</span>
-            </div>
-            <div class="col-cost text-medium">
-              @if (suggestion.cost > 0) {
-                {{ suggestion.cost | currency:'INR':'symbol':'1.0-2' }}
-              } @else {
-                <span class="free-text">Free</span>
-              }
-            </div>
-            <div class="col-status">
-              <span class="badge"
-                    [class.badge-suggested]="suggestion.status === 'SUGGESTED'"
-                    [class.badge-accepted]="suggestion.status === 'ACCEPTED'"
-                    [class.badge-declined]="suggestion.status === 'DECLINED'">
-                {{ suggestion.status }}
-              </span>
+            <div class="col-document">
+              <button mat-stroked-button class="view-doc-btn" (click)="onView(suggestion)">
+                <mat-icon>visibility</mat-icon>
+                View Suggestion
+              </button>
             </div>
             <div class="col-actions">
-              <button mat-icon-button (click)="onEdit(suggestion)" aria-label="Edit suggestion" class="action-btn edit-btn" matTooltip="Edit Record">
+              <button mat-icon-button (click)="onEdit(suggestion)" aria-label="Edit suggestion" class="action-btn edit-btn" title="Edit Record">
                 <mat-icon>edit</mat-icon>
               </button>
-              <button mat-icon-button (click)="onDelete(suggestion)" aria-label="Delete suggestion" class="action-btn delete-btn" matTooltip="Delete Record">
+              <button mat-icon-button (click)="onDelete(suggestion)" aria-label="Delete suggestion" class="action-btn delete-btn" title="Delete Record">
                 <mat-icon>delete</mat-icon>
               </button>
             </div>
           </div>
         } @empty {
           <div class="table-empty">
-            <mat-icon class="empty-icon">search_off</mat-icon>
+            <mat-icon class="empty-icon">description</mat-icon>
             <h3 class="title-medium">No suggestions found</h3>
-            <p class="body-medium text-secondary">Try searching for another term or click "Add Suggestion" to log clinical advice.</p>
+            <p class="body-medium text-secondary">Click "Add" to upload a suggestion document for this patient.</p>
           </div>
         }
       }

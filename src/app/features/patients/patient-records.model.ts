@@ -8,18 +8,13 @@ export interface Complain {
   updatedAt: string;
 }
 
-export type SuggestionStatus = 'SUGGESTED' | 'ACCEPTED' | 'DECLINED';
-
 export interface Suggestion {
   id: number;
   patientId: number;
   date: string; // YYYY-MM-DD
-  type: string;
-  details: string;
-  cost: number;
-  status: SuggestionStatus;
-  createdAt: string;
-  updatedAt: string;
+  suggestionFileId?: number;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface Treatment {
@@ -121,16 +116,6 @@ export interface CreateComplainRequest {
   details: string;
 }
 export interface UpdateComplainRequest extends CreateComplainRequest { id: number; }
-
-export interface CreateSuggestionRequest {
-  patientId: number;
-  date: string;
-  type: string;
-  details: string;
-  cost: number;
-  status: SuggestionStatus;
-}
-export interface UpdateSuggestionRequest extends CreateSuggestionRequest { id: number; }
 
 export interface CreateTreatmentRequest {
   patientId: number;

@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
-import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { Observable, of } from 'rxjs';
+import { catchError, map } from 'rxjs/operators';
 import { ApiClientService } from '../../core/api/api-client.service';
 import { 
   PatientResponse, 
@@ -136,23 +136,33 @@ export class PatientService {
   }
 
   /**
-   * Get patient file metadata
+   * Check whether a patient file exists by probing download endpoint
    */
-  getPatientFile(patientId: number): Observable<any> {
-    return this.api.getFileByPatientId(patientId);
+  checkPatientFileExists(patientId: number): Observable<boolean> {
+    return this.api.downloadPatientFile(patientId).pipe(
+      map((blob) => !!blob && blob.size > 0),
+      catchError(() => of(false))
+    );
   }
 
   /**
    * Upload patient PDF
    */
   uploadPatientFile(patientId: number, file: File): Observable<any> {
-    return this.api.uploadFile(patientId, file);
+    return this.api.uploadPatientFile(patientId, file);
   }
 
   /**
-   * Delete patient file by file ID
+   * Download patient PDF
    */
-  deletePatientFile(fileId: number): Observable<void> {
-    return this.api.deleteFileById(fileId);
+  downloadPatientFile(patientId: number): Observable<Blob> {
+    return this.api.downloadPatientFile(patientId);
+  }
+
+  /**
+   * Delete patient file by patient ID
+   */
+  deletePatientFile(patientId: number): Observable<void> {
+    return this.api.deletePatientFile(patientId);
   }
 }

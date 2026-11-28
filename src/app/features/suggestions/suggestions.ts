@@ -12,6 +12,7 @@ import { RecordDialogSuggestion } from './record-dialog/record-dialog';
 import { Subject, Subscription } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { ConfirmationService } from '../../core/services/confirmation.service';
+import { PdfService } from '../../core/services/pdf.service';
 
 @Component({
   selector: 'app-suggestions',
@@ -34,6 +35,7 @@ export class Suggestions implements OnInit, OnDestroy {
   private recordsService = inject(PatientRecordsService);
   private dialog = inject(MatDialog);
   private confirmationService = inject(ConfirmationService);
+  private pdfService = inject(PdfService);
 
   // Input Signal from parent
   patientId = input<number | null | undefined>(undefined);
@@ -87,6 +89,12 @@ export class Suggestions implements OnInit, OnDestroy {
 
   get showingEnd(): number {
     return Math.min(this.currentPage() * this.pageSize(), this.totalElements());
+  }
+
+  get filteredItems(): Suggestion[] {
+    const q = this.searchQuery().trim().toLowerCase();
+    if (!q) return this.items();
+    return this.items().filter(s => (s.date || '').toLowerCase().includes(q));
   }
 
   loadData() {
@@ -154,6 +162,12 @@ export class Suggestions implements OnInit, OnDestroy {
 
   goToPreviousPage() {
     this.goToPage(this.currentPage() - 1);
+  }
+
+  onView(suggestion: Suggestion) {
+    const id = this.patientId();
+    if (id === null || id === undefined) return;
+    this.pdfService.openSuggestionPdf(id, suggestion.id);
   }
 
   onAdd() {

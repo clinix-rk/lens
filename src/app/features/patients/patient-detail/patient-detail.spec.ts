@@ -50,12 +50,7 @@ describe('PatientDetail', () => {
               data: mockPatient,
               meta: { timestamp: '' }
             }),
-            getPatientFile: (id: number) => of({
-              success: true,
-              message: 'Success',
-              data: null,
-              meta: { timestamp: '' }
-            })
+            checkPatientFileExists: (id: number) => of(false)
           }
         }
       ]

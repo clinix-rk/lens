@@ -4,7 +4,6 @@ export type Gender = 'MALE' | 'FEMALE' | 'OTHER';
 export type PhoneType = 'PRIMARY' | 'SECONDARY';
 export type PaymentMethod = 'CASH' | 'ONLINE' | 'CHEQUE';
 export type UserRole = 'ADMIN' | 'DOCTOR' | 'STAFF';
-export type SuggestionStatus = 'SUGGESTED' | 'ACCEPTED' | 'DECLINED';
 
 export interface PrescriptionMedicineRequest {
   medicineId: number;
@@ -180,12 +179,8 @@ export interface TreatmentResponse {
   updatedAt?: string;
 }
 
-export interface UpdateSuggestionRequest {
-  date: string;
-  categoryId: number;
-  details?: string;
-  cost: number;
-  status: 'SUGGESTED' | 'ACCEPTED' | 'DECLINED';
+export interface ReplaceSuggestionFileRequest {
+  file: File;
 }
 
 export interface ApiResponseSuggestionResponse {
@@ -201,12 +196,8 @@ export interface ApiResponseSuggestionResponse {
 export interface SuggestionResponse {
   id?: number;
   date?: string;
-  categoryId?: number;
-  categoryDisplay?: string;
-  details?: string;
-  cost?: number;
-  status?: 'SUGGESTED' | 'ACCEPTED' | 'DECLINED';
   patientId?: number;
+  suggestionFileId?: number;
   createdAt?: string;
   updatedAt?: string;
 }
@@ -464,12 +455,7 @@ export interface CreateTreatmentRequest {
 }
 
 export interface CreateSuggestionRequest {
-  date: string;
-  categoryId: number;
-  details?: string;
-  cost: number;
-  patientId: number;
-  status?: 'SUGGESTED' | 'ACCEPTED' | 'DECLINED';
+  file: File;
 }
 
 export interface CreatePatientRequest {

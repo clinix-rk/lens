@@ -6,7 +6,7 @@
     </div>
     <div class="header-actions">
       <!-- Option to remove patient PDF -->
-      @if (data.isPatientPdf && data.fileId) {
+      @if (data.isPatientPdf && data.patientId) {
         <button mat-flat-button class="remove-btn hover-lift" (click)="onRemove()" [disabled]="isLoading">
           <mat-icon>delete</mat-icon>
           Remove PDF

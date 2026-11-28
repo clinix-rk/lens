@@ -13,7 +13,7 @@ export interface PdfViewerData {
   pdfUrl: string;
   filename: string;
   isPatientPdf: boolean;
-  fileId?: number;
+  patientId?: number;
   method?: 'GET' | 'POST';
   body?: unknown;
 }
@@ -102,7 +102,7 @@ export class PdfViewerDialogComponent implements OnInit, OnDestroy {
   }
 
   onRemove() {
-    if (!this.data.fileId) return;
+    if (!this.data.patientId) return;
 
     this.confirmationService.confirm(
       'Are you sure you want to remove this patient PDF? This cannot be undone.',
@@ -111,7 +111,7 @@ export class PdfViewerDialogComponent implements OnInit, OnDestroy {
     ).subscribe((confirmed) => {
       if (confirmed) {
         this.isLoading = true;
-        this.patientService.deletePatientFile(this.data.fileId!).subscribe({
+        this.patientService.deletePatientFile(this.data.patientId!).subscribe({
           next: () => {
             this.isLoading = false;
             this.dialogRef.close('deleted');

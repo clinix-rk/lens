@@ -1,0 +1,4742 @@
+openapi: 3.0.0
+info:
+  title: clinix-openapi-spec
+  version: 1.0.0
+paths:
+  /categories/complains:
+    post:
+      summary: Create a new complain category
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_complain_category_management_create_a_new_complain_category_yml
+      description: Adds a new complain category to the system.
+      tags:
+        - Complain Category Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "name": "Cardiovascular issues",
+                    "parentId": 2,
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      requestBody:
+        $ref: '#/components/requestBodies/create_a_new_complain_category'
+    get:
+      summary: Get all complain categories
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_complain_category_management_get_all_complain_categories_yml
+      description: Retrieves all the complain categories.
+      tags:
+        - Complain Category Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": [
+                    {
+                      "id": 1,
+                      "name": "Cardiovascular issues",
+                      "parentId": 2,
+                      "createdAt": "",
+                      "updatedAt": ""
+                    }
+                  ],
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: pageNo
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '0'
+        - name: pageSize
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '10'
+  /categories/complains/:id:
+    delete:
+      summary: Delete a complain category
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_complain_category_management_delete_a_complain_category_yml
+      description: Deletes a complain category record from database
+      tags:
+        - Complain Category Management
+      responses:
+        '200':
+          description: OK
+      parameters:
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+    get:
+      summary: Get all sub-categories
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_complain_category_management_get_all_sub-categories_yml
+      description: Sends back a list of complain categories under the requested category.
+      tags:
+        - Complain Category Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": [
+                    {
+                      "id": 1,
+                      "name": "Cardiovascular issues",
+                      "parentId": 2,
+                      "createdAt": "",
+                      "updatedAt": ""
+                    }
+                  ],
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: pageNo
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '1'
+        - name: pageSize
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '10'
+    put:
+      summary: Update Complain Category
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_complain_category_management_update_complain_category_yml
+      description: Updates an existing complain category.
+      tags:
+        - Complain Category Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "name": "Cardiovascular issues",
+                    "parentId": 2,
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+      requestBody:
+        $ref: '#/components/requestBodies/update_complain_category'
+  /patients/:patientId/complains/:id:
+    delete:
+      summary: Delete complain by ID
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_complain_management_delete_complain_by_id_yml
+      description: Deletes a complain record based on ID.
+      tags:
+        - Complain Management
+      responses:
+        '200':
+          description: OK
+      parameters:
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+        - name: patientId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+    get:
+      summary: Get complain by ID
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_complain_management_get_complain_by_id_yml
+      description: Retrieves a complain's details by ID.
+      tags:
+        - Complain Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "date": "",
+                    "details": "Patient feels persistent mild chest pain during moderate exercise.",
+                    "categoryId": 3,
+                    "patientId": 5,
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+        - name: patientId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+    put:
+      summary: Update complain by ID
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_complain_management_update_complain_by_id_yml
+      description: Updates an existing complain record.
+      tags:
+        - Complain Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "date": "",
+                    "details": "Patient feels persistent mild chest pain during moderate exercise.",
+                    "categoryId": 3,
+                    "patientId": 5,
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: patientId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+      requestBody:
+        $ref: '#/components/requestBodies/update_complain_by_id'
+  /patients/:patientId/complains:
+    get:
+      summary: Get complains (Paginated)
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_complain_management_get_complains_paginated_yml
+      description: Retrieves a paginated list of all complains.
+      tags:
+        - Complain Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": [
+                    {
+                      "id": 1,
+                      "date": "",
+                      "details": "Patient feels persistent mild chest pain during moderate exercise.",
+                      "categoryId": 3,
+                      "patientId": 5,
+                      "createdAt": "",
+                      "updatedAt": ""
+                    }
+                  ],
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: pageNo
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '0'
+        - name: pageSize
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '10'
+        - name: patientId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+    post:
+      summary: Register a new complain
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_complain_management_register_a_new_complain_yml
+      description: Creates a new patient complain record.
+      tags:
+        - Complain Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "date": "",
+                    "details": "Patient feels persistent mild chest pain during moderate exercise.",
+                    "categoryId": 3,
+                    "patientId": 5,
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: patientId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+      requestBody:
+        $ref: '#/components/requestBodies/register_a_new_complain'
+  /doctors/:id:
+    delete:
+      summary: Delete doctor by ID
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_doctor_management_delete_doctor_by_id_yml
+      description: Performs a deletion of a doctor record based on ID.
+      tags:
+        - Doctor management
+      responses:
+        '204':
+          description: No Content
+        '404':
+          description: Not Found
+      parameters:
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+    get:
+      summary: Fetch doctor details by id
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_doctor_management_fetch_doctor_details_by_id_yml
+      description: Fetches the details of the doctor by giving the doctor id
+      tags:
+        - Doctor management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "name": "Dr. John Doe",
+                    "caseNoPrefix": "J",
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+    put:
+      summary: Update doctor by ID
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_doctor_management_update_doctor_by_id_yml
+      description: Updates the information of an existing doctor.
+      tags:
+        - Doctor management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "name": "Dr. John Doe",
+                    "caseNoPrefix": "J",
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+        '404':
+          description: Not Found
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "name": "Dr. John Doe",
+                    "caseNoPrefix": "J",
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+      requestBody:
+        $ref: '#/components/requestBodies/update_doctor_by_id'
+  /doctors:
+    get:
+      summary: Get a list of all doctors
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_doctor_management_get_a_list_of_all_doctors_yml
+      description: Returns a list of all doctor with proper pagination
+      tags:
+        - Doctor management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": [
+                    {
+                      "id": 1,
+                      "name": "Dr. John Doe",
+                      "caseNoPrefix": "J",
+                      "createdAt": "",
+                      "updatedAt": ""
+                    }
+                  ],
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: pageNo
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '0'
+        - name: pageSize
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '10'
+    post:
+      summary: Register a new doctor
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_doctor_management_register_a_new_doctor_yml
+      description: Adds a new doctor with the given details to the system
+      tags:
+        - Doctor management
+      responses:
+        '201':
+          description: Created
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "name": "Dr. John Doe",
+                    "caseNoPrefix": "J",
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      requestBody:
+        $ref: '#/components/requestBodies/register_a_new_doctor'
+  /finances/form/summary:
+    get:
+      summary: Generate form 25 summary
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_finance_management_generate_form_25_summary_yml
+      description: Generates form 25 summary for the specified criteria
+      tags:
+        - Finance Management
+      responses:
+        '200':
+          description: OK
+      parameters:
+        - name: startDate
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: string
+        - name: endDate
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: string
+        - name: doctorId
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: string
+        - name: paymentMethod
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: string
+  /finances/form:
+    get:
+      summary: Generate form 25
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_finance_management_generate_form_25_yml
+      description: Generates form 25 for the specified criteria
+      tags:
+        - Finance Management
+      responses:
+        '200':
+          description: OK
+      parameters:
+        - name: startDate
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: string
+        - name: endDate
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: string
+        - name: doctorId
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: string
+        - name: paymentMethod
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: string
+  /finances:
+    get:
+      summary: Get finance information
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_finance_management_get_finance_information_yml
+      description: Retrieves finance information
+      tags:
+        - Finance Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": [
+                    {
+                      "id": 0,
+                      "patientId": 0,
+                      "caseNo": "",
+                      "date": "",
+                      "patientName": "",
+                      "treatmentDetails": "",
+                      "amount": 0,
+                      "method": "",
+                      "receivedDate": "",
+                      "receiptNo": ""
+                    }
+                  ],
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: startDate
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: string
+        - name: endDate
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: string
+        - name: doctorId
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: string
+        - name: paymentMethod
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: string
+        - name: pageNo
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '0'
+        - name: pageSize
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '10'
+  /catalog/dosages:
+    post:
+      summary: Add a drug dosage pattern
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_dosage_catalog_management_add_a_drug_dosage_pattern_yml
+      description: Creates a new drug dosage pattern.
+      tags:
+        - Dosage catalog management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "dosage": "1-0-1",
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      requestBody:
+        $ref: '#/components/requestBodies/add_a_drug_dosage_pattern'
+    get:
+      summary: Get drug dosages (Paginated)
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_dosage_catalog_management_get_drug_dosages_paginated_yml
+      description: Retrieves a paginated list of all drug dosage patterns.
+      tags:
+        - Dosage catalog management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": [
+                    {
+                      "id": 1,
+                      "dosage": "1-0-1",
+                      "createdAt": "",
+                      "updatedAt": ""
+                    }
+                  ],
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: pageNo
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '0'
+        - name: pageSize
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '10'
+  /catalog/dosages/:id:
+    delete:
+      summary: Delete drug dosage by ID
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_dosage_catalog_management_delete_drug_dosage_by_id_yml
+      description: Deletes a drug dosage pattern based on ID.
+      tags:
+        - Dosage catalog management
+      responses:
+        '200':
+          description: OK
+      parameters:
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+    put:
+      summary: Update drug dosage by ID
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_dosage_catalog_management_update_drug_dosage_by_id_yml
+      description: Updates an existing drug dosage pattern details.
+      tags:
+        - Dosage catalog management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "dosage": "1-0-1",
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+      requestBody:
+        $ref: '#/components/requestBodies/update_drug_dosage_by_id'
+  /catalog/instructions:
+    post:
+      summary: Add a drug instruction pattern
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_instruction_catalog_management_add_a_drug_instruction_pattern_yml
+      description: Creates a new drug dosage pattern.
+      tags:
+        - Instruction catalog management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "instruction": "1-0-1",
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      requestBody:
+        $ref: '#/components/requestBodies/add_a_drug_instruction_pattern'
+    get:
+      summary: Get drug instructions (Paginated)
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_instruction_catalog_management_get_drug_instructions_paginated_yml
+      description: Retrieves a paginated list of all drug dosage patterns.
+      tags:
+        - Instruction catalog management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": [
+                    {
+                      "id": 1,
+                      "instruction": "1-0-1",
+                      "createdAt": "",
+                      "updatedAt": ""
+                    }
+                  ],
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: pageNo
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '0'
+        - name: pageSize
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '10'
+  /catalog/instructions/:id:
+    delete:
+      summary: Delete drug instruction by ID
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_instruction_catalog_management_delete_drug_instruction_by_id_yml
+      description: Deletes a drug dosage pattern based on ID.
+      tags:
+        - Instruction catalog management
+      responses:
+        '200':
+          description: OK
+      parameters:
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+    put:
+      summary: Update drug instruction by ID
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_instruction_catalog_management_update_drug_instruction_by_id_yml
+      description: Updates an existing drug dosage pattern details.
+      tags:
+        - Instruction catalog management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "instruction": "1-0-1",
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+      requestBody:
+        $ref: '#/components/requestBodies/update_drug_instruction_by_id'
+  /catalog/medicines:
+    post:
+      summary: Add a medicine
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_medicine_catalog_management_add_a_medicine_yml
+      description: Creates a new medicine catalog item.
+      tags:
+        - Medicine Catalog Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "name": "Paracetamol 500mg",
+                    "type": "Tablet",
+                    "instruction": "Take after food with warm water",
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      requestBody:
+        $ref: '#/components/requestBodies/add_a_medicine'
+    get:
+      summary: Get medicines (Paginated)
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_medicine_catalog_management_get_medicines_paginated_yml
+      description: Retrieves a paginated list of all medicine items.
+      tags:
+        - Medicine Catalog Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": [
+                    {
+                      "id": 1,
+                      "name": "Paracetamol 500mg",
+                      "type": "Tablet",
+                      "instruction": "Take after food with warm water",
+                      "createdAt": "",
+                      "updatedAt": ""
+                    }
+                  ],
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: pageNo
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '0'
+        - name: pageSize
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '10'
+  /catalog/medicines/:id:
+    delete:
+      summary: Delete medicine by ID
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_medicine_catalog_management_delete_medicine_by_id_yml
+      description: Deletes a medicine catalog entry based on ID.
+      tags:
+        - Medicine Catalog Management
+      responses:
+        '200':
+          description: OK
+      parameters:
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+    get:
+      summary: Get medicine by ID
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_medicine_catalog_management_get_medicine_by_id_yml
+      description: Retrieves a medicine's details by ID.
+      tags:
+        - Medicine Catalog Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "name": "Paracetamol 500mg",
+                    "type": "Tablet",
+                    "instruction": "Take after food with warm water",
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+    put:
+      summary: Update medicine by ID
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_medicine_catalog_management_update_medicine_by_id_yml
+      description: Updates an existing medicine details.
+      tags:
+        - Medicine Catalog Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "name": "Paracetamol 500mg",
+                    "type": "Tablet",
+                    "instruction": "Take after food with warm water",
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+      requestBody:
+        $ref: '#/components/requestBodies/update_medicine_by_id'
+  /patients:
+    post:
+      summary: Add a new patient
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_patient_management_add_a_new_patient_yml
+      description: Creates a new patient record and assigns a new case number
+      tags:
+        - Patient Management
+      responses:
+        '201':
+          description: Created
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "caseNo": "Y00001",
+                    "name": "John Doe",
+                    "dateOfBirth": "1970-01-01",
+                    "gender": "MALE",
+                    "email": "someone@example.com",
+                    "address": "Delhi",
+                    "city": "Delhi",
+                    "pincode": "123456",
+                    "referredBy": "Dr. Jane Doe",
+                    "phoneNumbers": [
+                      {
+                        "id": 1,
+                        "phoneNumber": "1234567891",
+                        "type": "PRIMARY",
+                        "createdAt": "",
+                        "updatedAt": ""
+                      }
+                    ],
+                    "medicalConditions": [],
+                    "drugAllergies": [],
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+        '400':
+          description: Bad Request
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "caseNo": "Y00001",
+                    "name": "John Doe",
+                    "dateOfBirth": "1970-01-01",
+                    "gender": "MALE",
+                    "email": "someone@example.com",
+                    "address": "Delhi",
+                    "city": "Delhi",
+                    "pincode": "123456",
+                    "referredBy": "Dr. Jane Doe",
+                    "phoneNumbers": [
+                      {
+                        "id": 1,
+                        "phoneNumber": "1234567891",
+                        "type": "PRIMARY",
+                        "createdAt": "",
+                        "updatedAt": ""
+                      }
+                    ],
+                    "medicalConditions": [],
+                    "drugAllergies": [],
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+        '404':
+          description: Not Found
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "caseNo": "Y00001",
+                    "name": "John Doe",
+                    "dateOfBirth": "1970-01-01",
+                    "gender": "MALE",
+                    "email": "someone@example.com",
+                    "address": "Delhi",
+                    "city": "Delhi",
+                    "pincode": "123456",
+                    "referredBy": "Dr. Jane Doe",
+                    "phoneNumbers": [
+                      {
+                        "id": 1,
+                        "phoneNumber": "1234567891",
+                        "type": "PRIMARY",
+                        "createdAt": "",
+                        "updatedAt": ""
+                      }
+                    ],
+                    "medicalConditions": [],
+                    "drugAllergies": [],
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      requestBody:
+        $ref: '#/components/requestBodies/add_a_new_patient'
+    get:
+      summary: Get paginated list of patients
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_patient_management_get_paginated_list_of_patients_yml
+      description: Retrieves a paginated list of patients.
+      tags:
+        - Patient Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": [
+                    {
+                      "id": 1,
+                      "caseNo": "Y00001",
+                      "name": "John Doe",
+                      "dateOfBirth": "1970-01-01",
+                      "gender": "MALE",
+                      "email": "someone@example.com",
+                      "address": "Delhi",
+                      "city": "Delhi",
+                      "pincode": "123456",
+                      "referredBy": "Dr. Jane Doe",
+                      "phoneNumbers": [
+                        {
+                          "id": 1,
+                          "phoneNumber": "1234567891",
+                          "type": "PRIMARY",
+                          "createdAt": "",
+                          "updatedAt": ""
+                        }
+                      ],
+                      "medicalConditions": [],
+                      "drugAllergies": [],
+                      "createdAt": "",
+                      "updatedAt": ""
+                    }
+                  ],
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+        '400':
+          description: Bad Request
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": [
+                    {
+                      "id": 1,
+                      "caseNo": "Y00001",
+                      "name": "John Doe",
+                      "dateOfBirth": "1970-01-01",
+                      "gender": "MALE",
+                      "email": "someone@example.com",
+                      "address": "Delhi",
+                      "city": "Delhi",
+                      "pincode": "123456",
+                      "referredBy": "Dr. Jane Doe",
+                      "phoneNumbers": [
+                        {
+                          "id": 1,
+                          "phoneNumber": "1234567891",
+                          "type": "PRIMARY",
+                          "createdAt": "",
+                          "updatedAt": ""
+                        }
+                      ],
+                      "medicalConditions": [],
+                      "drugAllergies": [],
+                      "createdAt": "",
+                      "updatedAt": ""
+                    }
+                  ],
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: term
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: string
+        - name: page
+          in: query
+          description: Zero-based page index (0..N)
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '0'
+        - name: size
+          in: query
+          description: The size of the page to be returned
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '20'
+        - name: sort
+          in: query
+          description: >-
+            Sorting criteria in the format: property,(asc|desc). Default sort
+            order is ascending. Multiple sort criteria are supported.
+          required: false
+          schema:
+            type: string
+          example: '[]'
+  /patients/:id:
+    delete:
+      summary: Delete patient by ID
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_patient_management_delete_patient_by_id_yml
+      description: Deletes a patient record based on ID.
+      tags:
+        - Patient Management
+      responses:
+        '204':
+          description: No Content
+        '404':
+          description: Not Found
+    get:
+      summary: Get patient data by id
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_patient_management_get_patient_data_by_id_yml
+      description: Fetches patient data for given id
+      tags:
+        - Patient Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "caseNo": "Y00001",
+                    "name": "John Doe",
+                    "dateOfBirth": "1970-01-01",
+                    "gender": "MALE",
+                    "email": "someone@example.com",
+                    "address": "Delhi",
+                    "city": "Delhi",
+                    "pincode": "123456",
+                    "referredBy": "Dr. Jane Doe",
+                    "phoneNumbers": [
+                      {
+                        "id": 1,
+                        "phoneNumber": "1234567891",
+                        "type": "PRIMARY",
+                        "createdAt": "",
+                        "updatedAt": ""
+                      }
+                    ],
+                    "medicalConditions": [],
+                    "drugAllergies": [],
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+        '404':
+          description: Not Found
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "caseNo": "Y00001",
+                    "name": "John Doe",
+                    "dateOfBirth": "1970-01-01",
+                    "gender": "MALE",
+                    "email": "someone@example.com",
+                    "address": "Delhi",
+                    "city": "Delhi",
+                    "pincode": "123456",
+                    "referredBy": "Dr. Jane Doe",
+                    "phoneNumbers": [
+                      {
+                        "id": 1,
+                        "phoneNumber": "1234567891",
+                        "type": "PRIMARY",
+                        "createdAt": "",
+                        "updatedAt": ""
+                      }
+                    ],
+                    "medicalConditions": [],
+                    "drugAllergies": [],
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+  /patients/drug-allergies:
+    get:
+      summary: Fetch all drug allergies
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_patient_management_fetch_all_drug_allergies_yml
+      description: Fetch all the drug allergies stored in the database
+      tags:
+        - Patient Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": [],
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+  /patients/medical-conditions:
+    get:
+      summary: Fetch all medical conditions
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_patient_management_fetch_all_medical_conditions_yml
+      description: Fetch all the medical conditions stored in the database
+      tags:
+        - Patient Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": [],
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+  /patients/:patientId:
+    put:
+      summary: Update patient giving patient id
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_patient_management_update_patient_giving_patient_id_yml
+      description: Updates details of an existing patient
+      tags:
+        - Patient Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "caseNo": "Y00001",
+                    "name": "John Doe",
+                    "dateOfBirth": "1970-01-01",
+                    "gender": "MALE",
+                    "email": "someone@example.com",
+                    "address": "Delhi",
+                    "city": "Delhi",
+                    "pincode": "123456",
+                    "referredBy": "Dr. Jane Doe",
+                    "phoneNumbers": [
+                      {
+                        "id": 1,
+                        "phoneNumber": "1234567891",
+                        "type": "PRIMARY",
+                        "createdAt": "",
+                        "updatedAt": ""
+                      }
+                    ],
+                    "medicalConditions": [],
+                    "drugAllergies": [],
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+        '400':
+          description: Bad Request
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "caseNo": "Y00001",
+                    "name": "John Doe",
+                    "dateOfBirth": "1970-01-01",
+                    "gender": "MALE",
+                    "email": "someone@example.com",
+                    "address": "Delhi",
+                    "city": "Delhi",
+                    "pincode": "123456",
+                    "referredBy": "Dr. Jane Doe",
+                    "phoneNumbers": [
+                      {
+                        "id": 1,
+                        "phoneNumber": "1234567891",
+                        "type": "PRIMARY",
+                        "createdAt": "",
+                        "updatedAt": ""
+                      }
+                    ],
+                    "medicalConditions": [],
+                    "drugAllergies": [],
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+        '404':
+          description: Not Found
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "caseNo": "Y00001",
+                    "name": "John Doe",
+                    "dateOfBirth": "1970-01-01",
+                    "gender": "MALE",
+                    "email": "someone@example.com",
+                    "address": "Delhi",
+                    "city": "Delhi",
+                    "pincode": "123456",
+                    "referredBy": "Dr. Jane Doe",
+                    "phoneNumbers": [
+                      {
+                        "id": 1,
+                        "phoneNumber": "1234567891",
+                        "type": "PRIMARY",
+                        "createdAt": "",
+                        "updatedAt": ""
+                      }
+                    ],
+                    "medicalConditions": [],
+                    "drugAllergies": [],
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: patientId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+      requestBody:
+        $ref: '#/components/requestBodies/update_patient_giving_patient_id'
+  /patients/:patientId/delete-file:
+    delete:
+      summary: deletePatientFile
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_patient_management_deletepatientfile_yml
+      description: ''
+      tags:
+        - Patient Management
+      responses:
+        '200':
+          description: OK
+      parameters:
+        - name: patientId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+  /patients/:patientId/download:
+    post:
+      summary: downloadPatientFile
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_patient_management_downloadpatientfile_yml
+      description: ''
+      tags:
+        - Patient Management
+      responses:
+        '200':
+          description: OK
+      parameters:
+        - name: patientId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+  /patients/:patientId/upload:
+    post:
+      summary: uploadPatientFile
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_patient_management_uploadpatientfile_yml
+      description: ''
+      tags:
+        - Patient Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 0,
+                    "createdAt": "",
+                    "updatedAt": "",
+                    "originalName": "",
+                    "storedName": "",
+                    "mimeType": "",
+                    "size": 0
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: patientId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+      requestBody:
+        $ref: '#/components/requestBodies/uploadpatientfile'
+  /patients/:patientId/payments:
+    post:
+      summary: Add a payment
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_payments_management_add_a_payment_yml
+      description: Adds a new payment record to related to a patient
+      tags:
+        - Payments Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "receiptNo": "Y/2026-2027/0001",
+                    "treatmentId": 3,
+                    "treatmentDetail": "Treatment details",
+                    "treatmentDetails": "Root canal therapy",
+                    "date": "2000-01-01",
+                    "amount": "1500.00",
+                    "method": "ALL",
+                    "reference": "TXN987654321",
+                    "receivedDate": "2026-06-12",
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: patientId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+      requestBody:
+        $ref: '#/components/requestBodies/add_a_payment'
+    get:
+      summary: Get payments (Paginated)
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_payments_management_get_payments_paginated_yml
+      description: Retrieves a paginated list of all payments.
+      tags:
+        - Payments Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": [
+                    {
+                      "id": 1,
+                      "receiptNo": "Y/2026-2027/0001",
+                      "treatmentId": 3,
+                      "treatmentDetail": "Treatment details",
+                      "treatmentDetails": "Root canal therapy",
+                      "date": "2000-01-01",
+                      "amount": "1500.00",
+                      "method": "ALL",
+                      "reference": "TXN987654321",
+                      "receivedDate": "2026-06-12",
+                      "createdAt": "",
+                      "updatedAt": ""
+                    }
+                  ],
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: pageNo
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '0'
+        - name: pageSize
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '10'
+        - name: patientId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+  /patients/:patientId/payments/:id:
+    delete:
+      summary: Delete payment by ID
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_payments_management_delete_payment_by_id_yml
+      description: Deletes a payment record based on ID.
+      tags:
+        - Payments Management
+      responses:
+        '200':
+          description: OK
+      parameters:
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+        - name: patientId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+    get:
+      summary: Get payment information using the payment id
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_payments_management_get_payment_information_using_the_payment_id_yml
+      description: Returns payment details for payment with given id
+      tags:
+        - Payments Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "receiptNo": "Y/2026-2027/0001",
+                    "treatmentId": 3,
+                    "treatmentDetail": "Treatment details",
+                    "treatmentDetails": "Root canal therapy",
+                    "date": "2000-01-01",
+                    "amount": "1500.00",
+                    "method": "ALL",
+                    "reference": "TXN987654321",
+                    "receivedDate": "2026-06-12",
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: patientId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+    put:
+      summary: Update payment by ID
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_payments_management_update_payment_by_id_yml
+      description: Updates an existing payment details.
+      tags:
+        - Payments Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "receiptNo": "Y/2026-2027/0001",
+                    "treatmentId": 3,
+                    "treatmentDetail": "Treatment details",
+                    "treatmentDetails": "Root canal therapy",
+                    "date": "2000-01-01",
+                    "amount": "1500.00",
+                    "method": "ALL",
+                    "reference": "TXN987654321",
+                    "receivedDate": "2026-06-12",
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+        - name: patientId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+      requestBody:
+        $ref: '#/components/requestBodies/update_payment_by_id'
+  /patients/:patientId/payments/:id/pdf:
+    get:
+      summary: Get receipt of payment by Id
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_payments_management_get_receipt_of_payment_by_id_yml
+      description: Generates PDF for a single receipt entry.
+      tags:
+        - Payments Management
+      responses:
+        '200':
+          description: OK
+      parameters:
+        - name: patientId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+  /patients/:patientId/prescriptions:
+    post:
+      summary: Create a prescription
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_prescription_management_create_a_prescription_yml
+      description: Creates a new patient prescription.
+      tags:
+        - Prescription Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "patientId": 5,
+                    "date": "",
+                    "details": "Patient shows symptoms of seasonal allergies. Rest advised.",
+                    "medicines": [
+                      {
+                        "id": 1,
+                        "serialNo": 1,
+                        "medicineId": 2,
+                        "dosageId": 3,
+                        "instructionId": 3,
+                        "quantity": 10,
+                        "createdAt": "",
+                        "updatedAt": ""
+                      }
+                    ],
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: patientId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+      requestBody:
+        $ref: '#/components/requestBodies/create_a_prescription'
+    get:
+      summary: Get prescriptions (Paginated)
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_prescription_management_get_prescriptions_paginated_yml
+      description: Retrieves a paginated list of all prescriptions.
+      tags:
+        - Prescription Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": [
+                    {
+                      "id": 1,
+                      "patientId": 5,
+                      "date": "",
+                      "details": "Patient shows symptoms of seasonal allergies. Rest advised.",
+                      "medicines": [
+                        {
+                          "id": 1,
+                          "serialNo": 1,
+                          "medicineId": 2,
+                          "dosageId": 3,
+                          "instructionId": 3,
+                          "quantity": 10,
+                          "createdAt": "",
+                          "updatedAt": ""
+                        }
+                      ],
+                      "createdAt": "",
+                      "updatedAt": ""
+                    }
+                  ],
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: pageNo
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '0'
+        - name: pageSize
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '10'
+        - name: patientId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+  /patients/:patientId/prescriptions/:id:
+    delete:
+      summary: Delete prescription by ID
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_prescription_management_delete_prescription_by_id_yml
+      description: Deletes a prescription record based on ID.
+      tags:
+        - Prescription Management
+      responses:
+        '200':
+          description: OK
+      parameters:
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+    get:
+      summary: Get prescription by ID
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_prescription_management_get_prescription_by_id_yml
+      description: Retrieves a prescription's details by ID.
+      tags:
+        - Prescription Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "patientId": 5,
+                    "date": "",
+                    "details": "Patient shows symptoms of seasonal allergies. Rest advised.",
+                    "medicines": [
+                      {
+                        "id": 1,
+                        "serialNo": 1,
+                        "medicineId": 2,
+                        "dosageId": 3,
+                        "instructionId": 3,
+                        "quantity": 10,
+                        "createdAt": "",
+                        "updatedAt": ""
+                      }
+                    ],
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: patientId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+    put:
+      summary: Update prescription by ID
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_prescription_management_update_prescription_by_id_yml
+      description: Updates an existing prescription record.
+      tags:
+        - Prescription Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "patientId": 5,
+                    "date": "",
+                    "details": "Patient shows symptoms of seasonal allergies. Rest advised.",
+                    "medicines": [
+                      {
+                        "id": 1,
+                        "serialNo": 1,
+                        "medicineId": 2,
+                        "dosageId": 3,
+                        "instructionId": 3,
+                        "quantity": 10,
+                        "createdAt": "",
+                        "updatedAt": ""
+                      }
+                    ],
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+      requestBody:
+        $ref: '#/components/requestBodies/update_prescription_by_id'
+  /patients/:patientId/prescriptions/:id/pdf:
+    post:
+      summary: Generate Prescription Print-Fill PDF
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_prescription_management_generate_prescription_print-fill_pdf_yml
+      description: >-
+        Generates a content-only PDF for printing on the pre-printed Aditya
+        Dental Clinic letterhead pad. The physical paper provides the header,
+        watermark, footer, and QR code.
+      tags:
+        - Prescription Management
+      responses:
+        '200':
+          description: OK
+      parameters:
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+      requestBody:
+        $ref: '#/components/requestBodies/generate_prescription_print-fill_pdf'
+  /patients/:patientId/suggestions:
+    post:
+      summary: Create a suggestion
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_suggestion_management_create_a_suggestion_yml
+      description: Proposes a new suggestion to a patient.
+      tags:
+        - Suggestion Management
+      responses:
+        '201':
+          description: Created
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "date": "",
+                    "patientId": 5,
+                    "suggestionFileId": 1,
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+        '400':
+          description: Bad Request
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "date": "",
+                    "patientId": 5,
+                    "suggestionFileId": 1,
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+        '404':
+          description: Not Found
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "date": "",
+                    "patientId": 5,
+                    "suggestionFileId": 1,
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: patientId
+          in: path
+          description: Unique ID of the patient
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '5'
+      requestBody:
+        $ref: '#/components/requestBodies/create_a_suggestion'
+    get:
+      summary: Get suggestions (Paginated)
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_suggestion_management_get_suggestions_paginated_yml
+      description: Retrieves a paginated list of suggestions.
+      tags:
+        - Suggestion Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": [
+                    {
+                      "id": 1,
+                      "date": "",
+                      "patientId": 5,
+                      "suggestionFileId": 1,
+                      "createdAt": "",
+                      "updatedAt": ""
+                    }
+                  ],
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: pageNo
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '0'
+        - name: pageSize
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '10'
+        - name: patientId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+  /patients/:patientId/suggestions/:id:
+    delete:
+      summary: Delete suggestion by ID
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_suggestion_management_delete_suggestion_by_id_yml
+      description: Deletes a suggestion record based on ID.
+      tags:
+        - Suggestion Management
+      responses:
+        '200':
+          description: OK
+      parameters:
+        - name: patientId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+    get:
+      summary: Get suggestion by ID
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_suggestion_management_get_suggestion_by_id_yml
+      description: Retrieves a suggestion's details by database ID.
+      tags:
+        - Suggestion Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "date": "",
+                    "patientId": 5,
+                    "suggestionFileId": 1,
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: patientId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+  /patients/:patientId/suggestions/:id/file:
+    get:
+      summary: Get suggestion by ID (GET)
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_suggestion_management_get_suggestion_by_id_get_yml
+      description: Retrieves a suggestion's details by database ID.
+      tags:
+        - Suggestion Management
+      responses:
+        '200':
+          description: OK
+      parameters:
+        - name: patientId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+  /patients/:patientId/suggestions/:id/replace-file:
+    patch:
+      summary: Replace the suggestion file with a new one
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_suggestion_management_replace_the_suggestion_file_with_a_new_one_yml
+      description: ''
+      tags:
+        - Suggestion Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "date": "",
+                    "patientId": 5,
+                    "suggestionFileId": 1,
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: patientId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+      requestBody:
+        $ref: '#/components/requestBodies/replace_the_suggestion_file_with_a_new_one'
+  /patients/:patientId/suggestions/:id/date:
+    patch:
+      summary: Update date of a suggestion
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_suggestion_management_update_date_of_a_suggestion_yml
+      description: ''
+      tags:
+        - Suggestion Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "date": "",
+                    "patientId": 5,
+                    "suggestionFileId": 1,
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: date
+          in: query
+          description: Updated date when the suggestion was made
+          required: true
+          schema:
+            type: string
+        - name: patientId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+  /catalog/categories/treatments:
+    post:
+      summary: Add treatment category
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_treatment_management_add_treatment_category_yml
+      description: Adds a new treatment category to the system
+      tags:
+        - Treatment Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "name": "Dental Procedures",
+                    "parentId": 3,
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      requestBody:
+        $ref: '#/components/requestBodies/add_treatment_category'
+    get:
+      summary: Fetch all treatment categories
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_treatment_management_fetch_all_treatment_categories_yml
+      description: Fetches all the treatment categories
+      tags:
+        - Treatment Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": [
+                    {
+                      "id": 1,
+                      "name": "Dental Procedures",
+                      "parentId": 3,
+                      "createdAt": "",
+                      "updatedAt": ""
+                    }
+                  ],
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: 'null'
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: string
+  /patients/:patientId/treatments:
+    post:
+      summary: Create a treatment
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_treatment_management_create_a_treatment_yml
+      description: Creates a new patient treatment record.
+      tags:
+        - Treatment Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "details": "Root canal therapy on lower left molar",
+                    "date": "",
+                    "categoryId": 2,
+                    "categoryDisplay": "RCT / RCO",
+                    "patientId": 5,
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: patientId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+      requestBody:
+        $ref: '#/components/requestBodies/create_a_treatment'
+    get:
+      summary: Get treatments (Paginated)
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_treatment_management_get_treatments_paginated_yml
+      description: Retrieves a paginated list of all treatments.
+      tags:
+        - Treatment Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": [
+                    {
+                      "id": 1,
+                      "details": "Root canal therapy on lower left molar",
+                      "date": "",
+                      "categoryId": 2,
+                      "categoryDisplay": "RCT / RCO",
+                      "patientId": 5,
+                      "createdAt": "",
+                      "updatedAt": ""
+                    }
+                  ],
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: pageNo
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '0'
+        - name: pageSize
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '10'
+        - name: patientId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+  /patients/:patientId/treatments/:id:
+    delete:
+      summary: Delete treatment by ID
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_treatment_management_delete_treatment_by_id_yml
+      description: Deletes a treatment record based on ID.
+      tags:
+        - Treatment Management
+      responses:
+        '200':
+          description: OK
+      parameters:
+        - name: patientId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+    get:
+      summary: Get treatment by ID
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_treatment_management_get_treatment_by_id_yml
+      description: Retrieves a treatment's details by ID.
+      tags:
+        - Treatment Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "details": "Root canal therapy on lower left molar",
+                    "date": "",
+                    "categoryId": 2,
+                    "categoryDisplay": "RCT / RCO",
+                    "patientId": 5,
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: patientId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+    put:
+      summary: Update treatment by ID
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_treatment_management_update_treatment_by_id_yml
+      description: Updates an existing treatment record.
+      tags:
+        - Treatment Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "details": "Root canal therapy on lower left molar",
+                    "date": "",
+                    "categoryId": 2,
+                    "categoryDisplay": "RCT / RCO",
+                    "patientId": 5,
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: patientId
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+      requestBody:
+        $ref: '#/components/requestBodies/update_treatment_by_id'
+  /catalog/categories/treatments/:id:
+    delete:
+      summary: Delete treatment categories
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_treatment_management_delete_treatment_categories_yml
+      description: Deletes an existing patient treatment record.
+      tags:
+        - Treatment Management
+      responses:
+        '200':
+          description: OK
+      parameters:
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+    put:
+      summary: Update treatment categories
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_treatment_management_update_treatment_categories_yml
+      description: Updates an existing treatment category record
+      tags:
+        - Treatment Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "name": "Dental Procedures",
+                    "parentId": 3,
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+      requestBody:
+        $ref: '#/components/requestBodies/update_treatment_categories'
+  /users:
+    post:
+      summary: Create a new user
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_user_management_create_a_new_user_yml
+      description: Creates a new system user.
+      tags:
+        - User Management
+      responses:
+        '201':
+          description: Created
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "username": "admin_doctor",
+                    "role": "ADMIN",
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+        '400':
+          description: Bad Request
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "username": "admin_doctor",
+                    "role": "ADMIN",
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+        '409':
+          description: Conflict
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "username": "admin_doctor",
+                    "role": "ADMIN",
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      requestBody:
+        $ref: '#/components/requestBodies/create_a_new_user'
+    get:
+      summary: Get users (Paginated)
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_user_management_get_users_paginated_yml
+      description: Retrieves a paginated list of all users.
+      tags:
+        - User Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": [
+                    {
+                      "id": 1,
+                      "username": "admin_doctor",
+                      "role": "ADMIN",
+                      "createdAt": "",
+                      "updatedAt": ""
+                    }
+                  ],
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: pageNo
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '0'
+        - name: pageSize
+          in: query
+          description: ''
+          required: true
+          schema:
+            type: integer
+            format: int32
+          example: '10'
+  /users/:id:
+    delete:
+      summary: Delete user by ID
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_user_management_delete_user_by_id_yml
+      description: Deletes a user record based on ID.
+      tags:
+        - User Management
+      responses:
+        '200':
+          description: OK
+      parameters:
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+    get:
+      summary: Get user by ID
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_user_management_get_user_by_id_yml
+      description: Retrieves a single user's details by database ID.
+      tags:
+        - User Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "username": "admin_doctor",
+                    "role": "ADMIN",
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+    put:
+      summary: Update user by ID
+      operationId: >-
+        mnt_personal_documents_bruno_openapi_definition_user_management_update_user_by_id_yml
+      description: Updates an existing user's details.
+      tags:
+        - User Management
+      responses:
+        '200':
+          description: OK
+          content:
+            '*/*':
+              example: |-
+                {
+                  "success": true,
+                  "status": 200,
+                  "message": "",
+                  "data": {
+                    "id": 1,
+                    "username": "admin_doctor",
+                    "role": "ADMIN",
+                    "createdAt": "",
+                    "updatedAt": ""
+                  },
+                  "errors": [
+                    {
+                      "field": "email",
+                      "code": "EMAIL_INVALID",
+                      "message": "The email address is invalid."
+                    }
+                  ],
+                  "metadata": {
+                    "timestamp": "",
+                    "pagination": {
+                      "page": 0,
+                      "size": 20,
+                      "totalElements": 100,
+                      "totalPages": 5,
+                      "hasNext": true,
+                      "hasPrevious": false
+                    }
+                  }
+                }
+      parameters:
+        - name: id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+      requestBody:
+        $ref: '#/components/requestBodies/update_user_by_id'
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Base Server
+  - url: http://localhost:8080/api/v1
+    description: Generated server url
+components:
+  schemas:
+    create_a_new_complain_category:
+      type: object
+      properties:
+        name:
+          type: string
+        parentId:
+          type: integer
+      example:
+        name: Cardiovascular issues
+        parentId: 2
+    update_complain_category:
+      type: object
+      properties:
+        name:
+          type: string
+        parentId:
+          type: integer
+      example:
+        name: Hypertension and Cardiac
+        parentId: 2
+    register_a_new_complain:
+      type: object
+      properties:
+        date:
+          type: string
+        details:
+          type: string
+        categoryId:
+          type: integer
+        patientId:
+          type: integer
+      example:
+        date: ''
+        details: Patient feels persistent mild chest pain during moderate exercise.
+        categoryId: 1
+        patientId: 5
+    update_complain_by_id:
+      type: object
+      properties:
+        date:
+          type: string
+        details:
+          type: string
+        categoryId:
+          type: integer
+      example:
+        date: ''
+        details: Patient feels persistent mild chest pain during moderate exercise.
+        categoryId: 1
+    register_a_new_doctor:
+      type: object
+      properties:
+        name:
+          type: string
+        caseNoPrefix:
+          type: string
+      example:
+        name: Dr. John Doe
+        caseNoPrefix: J
+    update_doctor_by_id:
+      type: object
+      properties:
+        name:
+          type: string
+      example:
+        name: Dr. John Doe
+    add_a_drug_dosage_pattern:
+      type: object
+      properties:
+        dosage:
+          type: string
+      example:
+        dosage: 1-0-1
+    update_drug_dosage_by_id:
+      type: object
+      properties:
+        dosage:
+          type: string
+      example:
+        dosage: 1-1-1
+    add_a_drug_instruction_pattern:
+      type: object
+      properties:
+        instruction:
+          type: string
+      example:
+        instruction: 1-0-1
+    update_drug_instruction_by_id:
+      type: object
+      properties:
+        instruction:
+          type: string
+      example:
+        instruction: 1-1-1
+    add_a_medicine:
+      type: object
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+      example:
+        name: Paracetamol 500mg
+        type: Tablet
+    update_medicine_by_id:
+      type: object
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+      example:
+        name: Paracetamol 650mg
+        type: Tablet
+    add_a_new_patient:
+      type: object
+      properties:
+        doctorId:
+          type: string
+        name:
+          type: string
+        dateOfBirth:
+          type: string
+        gender:
+          type: string
+        email:
+          type: string
+        address:
+          type: string
+        city:
+          type: string
+        pincode:
+          type: string
+        referredBy:
+          type: string
+        phoneNumbers:
+          type: array
+          items:
+            type: object
+            properties:
+              phoneNumber:
+                type: string
+              type:
+                type: string
+        medicalConditions:
+          type: array
+          items:
+            type: string
+        drugAllergies:
+          type: array
+          items:
+            type: string
+      example:
+        doctorId: A
+        name: John Doe
+        dateOfBirth: ''
+        gender: MALE
+        email: someone@example.com
+        address: ''
+        city: ''
+        pincode: ''
+        referredBy: ''
+        phoneNumbers:
+          - phoneNumber: '1234567891'
+            type: PRIMARY
+        medicalConditions: []
+        drugAllergies: []
+    update_patient_giving_patient_id:
+      type: object
+      properties:
+        name:
+          type: string
+        dateOfBirth:
+          type: string
+        gender:
+          type: string
+        email:
+          type: string
+        address:
+          type: string
+        city:
+          type: string
+        pincode:
+          type: string
+        referredBy:
+          type: string
+        phoneNumbers:
+          type: array
+          items:
+            type: object
+            properties:
+              phoneNumber:
+                type: string
+              type:
+                type: string
+        medicalConditions:
+          type: array
+          items:
+            type: string
+        drugAllergies:
+          type: array
+          items:
+            type: string
+      example:
+        name: John Doe
+        dateOfBirth: ''
+        gender: MALE
+        email: someone@example.com
+        address: ''
+        city: ''
+        pincode: ''
+        referredBy: ''
+        phoneNumbers:
+          - phoneNumber: '1234567891'
+            type: PRIMARY
+        medicalConditions: []
+        drugAllergies: []
+    uploadpatientfile:
+      type: object
+      properties:
+        file:
+          type: string
+      example:
+        file: ''
+    add_a_payment:
+      type: object
+      properties:
+        treatmentId:
+          type: integer
+        amount:
+          type: string
+        method:
+          type: string
+        reference:
+          type: string
+      example:
+        treatmentId: 3
+        amount: '1500.00'
+        method: ALL
+        reference: TXN987654321
+    update_payment_by_id:
+      type: object
+      properties:
+        amount:
+          type: string
+        method:
+          type: string
+        reference:
+          type: string
+        treatmentDetails:
+          type: string
+        receivedDate:
+          type: string
+      example:
+        amount: '1500.00'
+        method: ALL
+        reference: TXN987654321
+        treatmentDetails: Root canal therapy
+        receivedDate: '2026-06-12'
+    create_a_prescription:
+      type: object
+      properties:
+        patientId:
+          type: integer
+        date:
+          type: string
+        details:
+          type: string
+        medicines:
+          type: array
+          items:
+            type: object
+            properties:
+              serialNo:
+                type: integer
+              medicineId:
+                type: integer
+              dosageId:
+                type: integer
+              instructionId:
+                type: integer
+              quantity:
+                type: integer
+      example:
+        patientId: 5
+        date: ''
+        details: Patient shows symptoms of seasonal allergies. Rest advised.
+        medicines:
+          - serialNo: 1
+            medicineId: 1
+            dosageId: 2
+            instructionId: 3
+            quantity: 10
+    generate_prescription_print-fill_pdf:
+      type: object
+      properties:
+        doctorName:
+          type: string
+        treatmentDetail:
+          type: string
+        medicalCondition:
+          type: string
+      example:
+        doctorName: Dr. John Doe
+        treatmentDetail: RCT
+        medicalCondition: Blood Thinner
+    update_prescription_by_id:
+      type: object
+      properties:
+        date:
+          type: string
+        details:
+          type: string
+        medicines:
+          type: array
+          items:
+            type: object
+            properties:
+              serialNo:
+                type: integer
+              medicineId:
+                type: integer
+              dosageId:
+                type: integer
+              instructionId:
+                type: integer
+              quantity:
+                type: integer
+      example:
+        date: ''
+        details: Patient shows symptoms of seasonal allergies. Rest advised.
+        medicines:
+          - serialNo: 1
+            medicineId: 1
+            dosageId: 2
+            instructionId: 3
+            quantity: 10
+    create_a_suggestion:
+      type: object
+      properties:
+        file:
+          type: string
+      example:
+        file: ''
+    replace_the_suggestion_file_with_a_new_one:
+      type: object
+      properties:
+        file:
+          type: string
+      example:
+        file: ''
+    add_treatment_category:
+      type: object
+      properties:
+        name:
+          type: string
+        parentId:
+          type: integer
+      example:
+        name: Dental Procedures
+        parentId: 3
+    create_a_treatment:
+      type: object
+      properties:
+        details:
+          type: string
+        date:
+          type: string
+        categoryId:
+          type: integer
+        patientId:
+          type: integer
+      example:
+        details: Root canal therapy on lower left molar
+        date: ''
+        categoryId: 2
+        patientId: 5
+    update_treatment_by_id:
+      type: object
+      properties:
+        details:
+          type: string
+        date:
+          type: string
+        categoryId:
+          type: integer
+      example:
+        details: Root canal therapy on lower left molar with crown placement
+        date: ''
+        categoryId: 2
+    update_treatment_categories:
+      type: object
+      properties:
+        name:
+          type: string
+        parentId:
+          type: integer
+      example:
+        name: Orthodontic Surgery
+        parentId: 3
+    create_a_new_user:
+      type: object
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+        role:
+          type: string
+      example:
+        username: admin_doctor
+        password: SecurePass123!
+        role: ADMIN
+    update_user_by_id:
+      type: object
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+        role:
+          type: string
+      example:
+        username: admin_doctor_updated
+        password: NewSecurePass123!
+        role: ADMIN
+  requestBodies:
+    create_a_new_complain_category:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/create_a_new_complain_category'
+      description: ''
+      required: true
+    update_complain_category:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/update_complain_category'
+      description: ''
+      required: true
+    register_a_new_complain:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/register_a_new_complain'
+      description: ''
+      required: true
+    update_complain_by_id:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/update_complain_by_id'
+      description: ''
+      required: true
+    register_a_new_doctor:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/register_a_new_doctor'
+      description: ''
+      required: true
+    update_doctor_by_id:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/update_doctor_by_id'
+      description: ''
+      required: true
+    add_a_drug_dosage_pattern:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/add_a_drug_dosage_pattern'
+      description: ''
+      required: true
+    update_drug_dosage_by_id:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/update_drug_dosage_by_id'
+      description: ''
+      required: true
+    add_a_drug_instruction_pattern:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/add_a_drug_instruction_pattern'
+      description: ''
+      required: true
+    update_drug_instruction_by_id:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/update_drug_instruction_by_id'
+      description: ''
+      required: true
+    add_a_medicine:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/add_a_medicine'
+      description: ''
+      required: true
+    update_medicine_by_id:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/update_medicine_by_id'
+      description: ''
+      required: true
+    add_a_new_patient:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/add_a_new_patient'
+      description: ''
+      required: true
+    update_patient_giving_patient_id:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/update_patient_giving_patient_id'
+      description: ''
+      required: true
+    uploadpatientfile:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/uploadpatientfile'
+      description: ''
+      required: true
+    add_a_payment:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/add_a_payment'
+      description: ''
+      required: true
+    update_payment_by_id:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/update_payment_by_id'
+      description: ''
+      required: true
+    create_a_prescription:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/create_a_prescription'
+      description: ''
+      required: true
+    generate_prescription_print-fill_pdf:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/generate_prescription_print-fill_pdf'
+      description: ''
+      required: true
+    update_prescription_by_id:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/update_prescription_by_id'
+      description: ''
+      required: true
+    create_a_suggestion:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/create_a_suggestion'
+      description: ''
+      required: true
+    replace_the_suggestion_file_with_a_new_one:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/replace_the_suggestion_file_with_a_new_one'
+      description: ''
+      required: true
+    add_treatment_category:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/add_treatment_category'
+      description: ''
+      required: true
+    create_a_treatment:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/create_a_treatment'
+      description: ''
+      required: true
+    update_treatment_by_id:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/update_treatment_by_id'
+      description: ''
+      required: true
+    update_treatment_categories:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/update_treatment_categories'
+      description: ''
+      required: true
+    create_a_new_user:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/create_a_new_user'
+      description: ''
+      required: true
+    update_user_by_id:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/update_user_by_id'
+      description: ''
+      required: true
+  securitySchemes: {}

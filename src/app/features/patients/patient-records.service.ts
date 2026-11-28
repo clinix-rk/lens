@@ -11,12 +11,9 @@ import {
   FinancePaymentMethodFilter,
   FinanceRow,
   PaymentMethod,
-  SuggestionStatus,
   PaginatedResponseWrapper,
   CreateComplainRequest,
   UpdateComplainRequest,
-  CreateSuggestionRequest,
-  UpdateSuggestionRequest,
   CreateTreatmentRequest,
   UpdateTreatmentRequest,
   CreatePrescriptionRequest,
@@ -207,15 +204,11 @@ export class PatientRecordsService {
   }
 
   private mapSuggestionResponse(res: SuggestionResponse): Suggestion {
-    const cat = this.treatmentCategories.find(c => c.id === res.categoryId);
     return {
       id: res.id || 0,
       patientId: res.patientId || 0,
       date: res.date || '',
-      type: cat ? cat.name : (res.categoryDisplay || 'Unknown'),
-      details: res.details || '',
-      cost: res.cost || 0,
-      status: (res.status as SuggestionStatus) || 'SUGGESTED',
+      suggestionFileId: res.suggestionFileId,
       createdAt: res.createdAt || '',
       updatedAt: res.updatedAt || ''
     };
@@ -308,8 +301,7 @@ export class PatientRecordsService {
     query?: string
   ): Observable<PaginatedResponseWrapper<Suggestion>> {
     const pageIndex = Math.max(0, pageNo - 1);
-    return this.ensureCacheLoaded().pipe(
-      switchMap(() => this.api.getAllSuggestions({ pageNo: pageIndex, pageSize }, { patientId })),
+    return this.api.getAllSuggestions({ pageNo: pageIndex, pageSize }, { patientId }).pipe(
       map(res => {
         const items = res.data || [];
         const meta = res.pagination;
@@ -458,36 +450,21 @@ export class PatientRecordsService {
   }
 
   // --- Suggestions Write Methods ---
-  addSuggestion(request: CreateSuggestionRequest): Observable<Suggestion> {
-    return this.getOrCreateTreatmentCategoryId(request.type).pipe(
-      switchMap(categoryId => {
-        return this.api.createSuggestion(request.patientId, {
-          date: request.date,
-          categoryId,
-          details: request.details,
-          cost: request.cost,
-          status: request.status,
-          patientId: request.patientId
-        }).pipe(
-          map(res => this.mapSuggestionResponse(res.data || {} as any))
-        );
-      })
+  addSuggestion(patientId: number, file: File): Observable<Suggestion> {
+    return this.api.createSuggestion(patientId, file).pipe(
+      map(res => this.mapSuggestionResponse(res.data || {} as any))
     );
   }
 
-  updateSuggestion(request: UpdateSuggestionRequest): Observable<Suggestion> {
-    return this.getOrCreateTreatmentCategoryId(request.type).pipe(
-      switchMap(categoryId => {
-        return this.api.updateSuggestionById(request.patientId, request.id, {
-          date: request.date,
-          categoryId,
-          details: request.details,
-          cost: request.cost,
-          status: request.status
-        }).pipe(
-          map(res => this.mapSuggestionResponse(res.data || {} as any))
-        );
-      })
+  updateSuggestionDate(patientId: number, id: number, date: string): Observable<Suggestion> {
+    return this.api.updateSuggestionDate(patientId, id, date).pipe(
+      map(res => this.mapSuggestionResponse(res.data || {} as any))
+    );
+  }
+
+  replaceSuggestionFile(patientId: number, id: number, file: File): Observable<Suggestion> {
+    return this.api.replaceSuggestionFile(patientId, id, file).pipe(
+      map(res => this.mapSuggestionResponse(res.data || {} as any))
     );
   }
 

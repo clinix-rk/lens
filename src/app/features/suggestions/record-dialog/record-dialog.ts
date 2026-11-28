@@ -1,18 +1,14 @@
 import { Component, inject, OnInit } from '@angular/core';
-
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
-import { MatFormField, MatLabel, MatError, MatPrefix, MatSuffix } from '@angular/material/form-field';
+import { MatFormField, MatLabel, MatError, MatSuffix } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
-import { MatSelect, MatOption } from '@angular/material/select';
-import { MatButton } from '@angular/material/button';
+import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatIcon } from '@angular/material/icon';
+import { forkJoin, Observable } from 'rxjs';
 import { PatientRecordsService } from '../../patients/patient-records.service';
-import { Suggestion, SuggestionStatus } from '../../patients/patient-records.model';
-import { HierarchicalTypePicker } from '../../../shared/components/hierarchical-type-picker/hierarchical-type-picker';
-import { TreatmentCategoryService } from '../../treatments/treatment-category.service';
-import { TypeNode } from '../../../shared/components/hierarchical-type-picker/hierarchical-type.model';
+import { Suggestion } from '../../patients/patient-records.model';
 
 export interface SuggestionDialogData {
   patientId: number;
@@ -29,13 +25,10 @@ export interface SuggestionDialogData {
     MatLabel,
     MatError,
     MatSuffix,
-    MatPrefix,
     MatInput,
-    MatSelect,
-    MatOption,
     MatButton,
+    MatIconButton,
     MatIcon,
-    HierarchicalTypePicker,
     MatDatepickerModule,
   ],
   templateUrl: './record-dialog.html',
@@ -46,106 +39,132 @@ export class RecordDialogSuggestion implements OnInit {
   private dialogRef = inject(MatDialogRef<RecordDialogSuggestion>);
   private data = inject<SuggestionDialogData>(MAT_DIALOG_DATA);
   private recordsService = inject(PatientRecordsService);
-  private treatmentCategoryService = inject(TreatmentCategoryService);
 
   suggestionForm!: FormGroup;
   isEditMode = false;
-  suggestionTypes: TypeNode[] = [];
+  isSubmitting = false;
+  errorMsg: string | null = null;
   maxDate = new Date();
-  SHOW_TYPE_FIELD = false;
 
-  statuses: SuggestionStatus[] = ['SUGGESTED', 'ACCEPTED', 'DECLINED'];
+  selectedFile: File | null = null;
+  private originalDate = '';
 
   ngOnInit() {
     this.isEditMode = !!this.data.suggestion;
 
     const suggestion = this.data.suggestion;
-    this.suggestionForm = this.fb.group({
-      date: [suggestion?.date ? new Date(suggestion.date) : new Date(), [Validators.required]],
-      type: [suggestion?.type || null],
-      details: [suggestion?.details || '', [Validators.required]],
-      cost: [
-        suggestion?.cost !== undefined ? suggestion.cost : 0,
-        [Validators.required, Validators.min(0)],
-      ],
-      status: [suggestion?.status || 'SUGGESTED', [Validators.required]],
-    });
+    const initialDate = suggestion?.date ? new Date(suggestion.date) : new Date();
+    this.originalDate = suggestion?.date ? this.formatDate(suggestion.date) : '';
 
-    this.treatmentCategoryService.getAllCategories(0, 1000).subscribe({
-      next: (res) => {
-        const items = res.data?.items || [];
-        this.suggestionTypes = this.buildHierarchy(items);
-      },
-      error: (err) => {
-        console.error('Failed to load treatment categories for suggestions', err);
-      }
+    this.suggestionForm = this.fb.group({
+      date: [initialDate, this.isEditMode ? [Validators.required] : []],
     });
   }
 
-  private buildHierarchy(flatList: any[]): TypeNode[] {
-    const map = new Map<number, any>();
-    const roots: any[] = [];
+  onFileSelected(event: Event) {
+    const input = event.target as HTMLInputElement;
+    if (!input.files || input.files.length === 0) return;
 
-    // Initialize mapping
-    flatList.forEach(item => {
-      map.set(item.id, { ...item, label: item.name, children: [] });
-    });
+    const file = input.files[0];
+    const maxSizeBytes = 10 * 1024 * 1024; // 10 MB
+    if (file.size > maxSizeBytes) {
+      this.errorMsg = 'File size exceeds the 10 MB limit.';
+      input.value = '';
+      return;
+    }
 
-    // Connect child to parent
-    flatList.forEach(item => {
-      const mapped = map.get(item.id);
-      if (item.parentId && map.has(item.parentId)) {
-        map.get(item.parentId).children.push(mapped);
-      } else {
-        roots.push(mapped);
-      }
-    });
+    const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+    const isImage = file.type.startsWith('image/');
+    if (!isPdf && !isImage) {
+      this.errorMsg = 'Invalid file format. Please select a PDF or image file.';
+      input.value = '';
+      return;
+    }
 
-    const cleanNode = (node: any): TypeNode => {
-      const cleaned: TypeNode = { label: node.label };
-      if (node.children && node.children.length > 0) {
-        cleaned.children = node.children.map(cleanNode);
-      }
-      return cleaned;
-    };
+    this.errorMsg = null;
+    this.selectedFile = file;
+  }
 
-    return roots.map(cleanNode);
+  clearFile(input?: HTMLInputElement) {
+    this.selectedFile = null;
+    this.errorMsg = null;
+    if (input) {
+      input.value = '';
+    }
+  }
+
+  get canSubmit(): boolean {
+    if (this.isSubmitting) return false;
+    if (!this.isEditMode) {
+      return this.selectedFile !== null;
+    }
+    if (this.suggestionForm.invalid) return false;
+    const currentFormattedDate = this.formatDate(this.suggestionForm.value.date);
+    return currentFormattedDate !== this.originalDate || this.selectedFile !== null;
   }
 
   onSubmit() {
-    if (this.suggestionForm.invalid) return;
+    if (!this.canSubmit) return;
 
-    const formVal = this.suggestionForm.value;
-    const formattedDate = this.formatDate(formVal.date);
+    this.isSubmitting = true;
+    this.errorMsg = null;
 
-    if (this.isEditMode && this.data.suggestion) {
-      this.recordsService
-        .updateSuggestion({
-          id: this.data.suggestion.id,
-          patientId: this.data.patientId,
-          date: formattedDate,
-          type: 'Others',
-          details: formVal.details,
-          cost: formVal.cost,
-          status: formVal.status,
-        })
-        .subscribe((result) => {
+    if (!this.isEditMode) {
+      this.recordsService.addSuggestion(this.data.patientId, this.selectedFile!).subscribe({
+        next: (result) => {
+          this.isSubmitting = false;
           this.dialogRef.close(result);
-        });
-    } else {
-      this.recordsService
-        .addSuggestion({
-          patientId: this.data.patientId,
-          date: formattedDate,
-          type: 'Others',
-          details: formVal.details,
-          cost: formVal.cost,
-          status: formVal.status,
-        })
-        .subscribe((result) => {
-          this.dialogRef.close(result);
-        });
+        },
+        error: (err) => {
+          console.error('Failed to upload suggestion', err);
+          this.errorMsg = err?.error?.message || 'Failed to upload suggestion document.';
+          this.isSubmitting = false;
+        },
+      });
+      return;
     }
+
+    const suggestion = this.data.suggestion!;
+    const currentFormattedDate = this.formatDate(this.suggestionForm.value.date);
+    const requests: Observable<Suggestion>[] = [];
+
+    if (currentFormattedDate !== this.originalDate) {
+      requests.push(
+        this.recordsService.updateSuggestionDate(
+          this.data.patientId,
+          suggestion.id,
+          currentFormattedDate,
+        ),
+      );
+    }
+
+    if (this.selectedFile) {
+      requests.push(
+        this.recordsService.replaceSuggestionFile(
+          this.data.patientId,
+          suggestion.id,
+          this.selectedFile,
+        ),
+      );
+    }
+
+    if (requests.length === 0) {
+      this.isSubmitting = false;
+      this.dialogRef.close(null);
+      return;
+    }
+
+    forkJoin(requests).subscribe({
+      next: (results) => {
+        this.isSubmitting = false;
+        this.dialogRef.close(results[results.length - 1]);
+      },
+      error: (err) => {
+        console.error('Failed to update suggestion', err);
+        this.errorMsg = err?.error?.message || 'Failed to update suggestion.';
+        this.isSubmitting = false;
+      },
+    });
   }
 
   private formatDate(date: any): string {

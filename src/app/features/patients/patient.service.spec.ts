@@ -39,7 +39,15 @@ describe('PatientService', () => {
         message: 'Saved',
         data: { ...mockPatient, id: 26, caseNo: 'H26', name: req.name },
         timestamp: new Date().toISOString()
-      })
+      }),
+      uploadPatientFile: (patientId, file) => of({
+        success: true,
+        message: 'Uploaded',
+        data: { id: 1, originalName: file.name },
+        timestamp: new Date().toISOString()
+      }),
+      downloadPatientFile: () => of(new Blob(['pdf'], { type: 'application/pdf' })),
+      deletePatientFile: () => of(void 0)
     };
 
     TestBed.configureTestingModule({
@@ -81,5 +89,19 @@ describe('PatientService', () => {
     const res = await firstValueFrom(service.addPatient(newPatient));
     expect(res.success).toBe(true);
     expect(res.data.name).toBe('New Patient');
+  });
+
+  it('should upload, check, download, and delete patient file', async () => {
+    const file = new File(['content'], 'record.pdf', { type: 'application/pdf' });
+    const uploadRes = await firstValueFrom(service.uploadPatientFile(2, file));
+    expect(uploadRes.success).toBe(true);
+
+    const exists = await firstValueFrom(service.checkPatientFileExists(2));
+    expect(exists).toBe(true);
+
+    const blob = await firstValueFrom(service.downloadPatientFile(2));
+    expect(blob.size).toBeGreaterThan(0);
+
+    await firstValueFrom(service.deletePatientFile(2));
   });
 });

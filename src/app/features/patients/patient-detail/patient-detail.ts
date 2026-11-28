@@ -87,10 +87,9 @@ export class PatientDetail implements OnInit {
   }
 
   private checkPatientFile(id: number) {
-    this.patientService.getPatientFile(id).subscribe({
-      next: (res) => {
-        this.hasPdf.set(!!res.data);
-        this.patientFileId.set(res.data ? res.data.id : null);
+    this.patientService.checkPatientFileExists(id).subscribe({
+      next: (exists) => {
+        this.hasPdf.set(exists);
         this.isLoading.set(false);
       },
       error: (err) => {
@@ -106,8 +105,8 @@ export class PatientDetail implements OnInit {
     const currentPatient = this.patient();
     if (!currentPatient) return;
 
-    if (this.hasPdf() && this.patientFileId()) {
-      const dialogRef = this.pdfService.openPatientPdf(currentPatient.id, this.patientFileId()!);
+    if (this.hasPdf()) {
+      const dialogRef = this.pdfService.openPatientPdf(currentPatient.id);
       dialogRef.afterClosed().subscribe((result) => {
         if (result === 'deleted') {
           this.hasPdf.set(false);
