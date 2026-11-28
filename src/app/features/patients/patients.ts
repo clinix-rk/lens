@@ -81,23 +81,8 @@ export class Patients implements OnInit, OnDestroy {
     this.isLoading.set(true);
     const query = this.searchQuery().trim();
 
-    // Query parser to map single search bar to the corresponding API parameters
-    let name: string | undefined;
-    let phoneNo: string | undefined;
-    let caseNo: string | undefined;
-
-    if (query) {
-      if (/^[a-zA-Z]+\d+$/.test(query)) {
-        caseNo = query;
-      } else if (/^\+?\d+$/.test(query) || (query.length >= 6 && /\d+/.test(query))) {
-        phoneNo = query;
-      } else {
-        name = query;
-      }
-    }
-
     this.patientService
-      .searchPatients(this.currentPage(), this.pageSize(), name, phoneNo, caseNo)
+      .searchPatients(this.currentPage(), this.pageSize(), query)
       .subscribe({
         next: (wrapper) => {
           const data = wrapper.data;

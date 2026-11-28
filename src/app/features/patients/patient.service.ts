@@ -2,11 +2,11 @@ import { Injectable, inject } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import { ApiClientService } from '../../core/api/api-client.service';
-import { 
-  PatientResponse, 
-  PatientResponseWrapper, 
-  PaginatedPatientResponseWrapper, 
-  CreatePatientRequest, 
+import {
+  PatientResponse,
+  PatientResponseWrapper,
+  PaginatedPatientResponseWrapper,
+  CreatePatientRequest,
   UpdatePatientRequest
 } from './patient.model';
 
@@ -22,17 +22,13 @@ export class PatientService {
   searchPatients(
     pageNo: number = 1,
     pageSize: number = 10,
-    name?: string,
-    phoneNo?: string,
-    caseNo?: string
+    query: string
   ): Observable<PaginatedPatientResponseWrapper> {
     const pageIndex = Math.max(0, pageNo - 1);
     return this.api.searchPatients({
       pageNo: pageIndex,
       pageSize,
-      name,
-      phoneNo,
-      caseNo
+      term: query
     }).pipe(
       map(res => {
         const items = (res.data || []) as PatientResponse[];

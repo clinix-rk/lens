@@ -255,9 +255,7 @@ export class ApiClientService {
   searchPatients(queryParams?: {
     pageNo?: number;
     pageSize?: number;
-    name?: string;
-    phoneNo?: string;
-    caseNo?: string;
+    term?: string;
   }): Observable<T.ApiResponseListPatientResponse> {
     return this.request<T.ApiResponseListPatientResponse>(this.routes.searchPatients, {
       queryParams: queryParams as Record<string, string | number | boolean | undefined | null>,
